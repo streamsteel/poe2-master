@@ -1,0 +1,1 @@
+{"links":[{"skill":"旋龍","support":"元素穿透"},{"skill":"旋龍","support":"近战物理伤害"},{"skill":"火球术","support":"元素穿透"}],"skills":[{"name":"旋龍","tags":["近战","范围","物理"]},{"name":"火球术","tags":["法术","火焰","投射物"]}],"supports":[{"applies_to":["法术"],"name":"元素穿透","tags":["法术","元素"]},{"applies_to":["近战"],"name":"近战物理伤害","tags":["近战","物理"]}]}

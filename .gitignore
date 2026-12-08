@@ -1,0 +1,21 @@
+# Python / local state
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite
+*.sqlite3
+*.db
+
+# Game data (never commit a GGPK dump or a full client extract)
+*.dat64
+*.datc64
+*.ggpk
+Content.ggpk
+poe2-extract-*/
+*.filter
+
+# Local caches and editor state
+.cache/
+.DS_Store
+*.log
