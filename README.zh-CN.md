@@ -9,8 +9,6 @@
 
 **Path of Exile 2 的 10 个 Agent Skills——剧情速通、DPS 排名、PoB 验算、价格、交易、财富、超模预判、过滤器、每日同步、配装规划——每个 skill 只做一件事，每个都带一个可跑脚本。**
 
-> 状态：尚未发布到 GitHub，本仓库已可推送。以下命令中的 `<owner>` 是占位符，代表你的 GitHub 用户名，建好仓库后替换。不要把 `<owner>/poe2-master` 当作已存在的仓库。
-
 ## 功能特点
 
 - **10 个 skill，各做一件事**，遵循 Agent Skills 开放标准（agentskills.io）：每个 skill 一个带 frontmatter 的 `SKILL.md`，细节拆到 `references/`，数据放 `assets/`。
@@ -23,7 +21,7 @@
 
 ```bash
 # 1. 克隆（推送到 GitHub 后）
-git clone https://github.com/<owner>/poe2-master.git
+git clone https://github.com/streamsteel/poe2-master.git
 cd poe2-master
 
 # 2. 检查 skills
@@ -35,16 +33,16 @@ python3 skills/poe2-campaign-speedrun/scripts/campaign_checklist.py --level 28
 
 ## 安装
 
-安装全部 10 个 skill（把 `<owner>` 换成你的 GitHub 用户名）：
+安装全部 10 个 skill：
 
 ```bash
-npx skills add <owner>/poe2-master
+npx skills add streamsteel/poe2-master
 ```
 
 只装一个 skill：
 
 ```bash
-npx skills add <owner>/poe2-master --skill poe2-campaign-speedrun
+npx skills add streamsteel/poe2-master --skill poe2-campaign-speedrun
 ```
 
 Skills CLI 会自动识别本机已装的 harness，装到对应目录：

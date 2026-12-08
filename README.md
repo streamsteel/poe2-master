@@ -9,11 +9,6 @@ English | [中文](README.zh-CN.md)
 
 **Ten Agent Skills for Path of Exile 2 — campaign speedrunning, DPS ranking, PoB verification, prices, trading, wealth, outlier prediction, loot filters, daily sync, and build planning — each doing one job, each shipping a runnable script.**
 
-> Status: not yet published to GitHub. This repository is ready to push.
-> Every command below uses `<owner>` as a placeholder for your GitHub
-> username — replace it after you create the repository. Do not treat
-> `<owner>/poe2-master` as an existing repository.
-
 ## Features
 
 - **10 skills, one job each**, following the Agent Skills open standard
@@ -36,7 +31,7 @@ English | [中文](README.zh-CN.md)
 
 ```bash
 # 1. Clone (after pushing to GitHub)
-git clone https://github.com/<owner>/poe2-master.git
+git clone https://github.com/streamsteel/poe2-master.git
 cd poe2-master
 
 # 2. Check the skills
@@ -48,16 +43,16 @@ python3 skills/poe2-campaign-speedrun/scripts/campaign_checklist.py --level 28
 
 ## Installation
 
-Install all 10 skills (replace `<owner>` with your GitHub username):
+Install all 10 skills (replace `streamsteel` with your GitHub username):
 
 ```bash
-npx skills add <owner>/poe2-master
+npx skills add streamsteel/poe2-master
 ```
 
 Install a single skill:
 
 ```bash
-npx skills add <owner>/poe2-master --skill poe2-campaign-speedrun
+npx skills add streamsteel/poe2-master --skill poe2-campaign-speedrun
 ```
 
 The Skills CLI auto-detects your installed harnesses and installs to
