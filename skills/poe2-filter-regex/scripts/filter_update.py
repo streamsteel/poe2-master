@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""查 Neversink 过滤器 GitHub Releases：看最新版是否已适配 1.0。
+"""Check the latest NeverSink GitHub release for a possible PoE2 1.0 update.
 
-用法：
-    python3 scripts/filter_update.py [--repo NeverSinkDev/NeverSink-Filter-for-PoE2]
-    python3 scripts/filter_update.py --help
+Usage:
+    python3 scripts/filter_update.py
+    python3 scripts/filter_update.py --repo NeverSinkDev/NeverSink-PoE2litefilter
 
-依赖：仅 Python 标准库（urllib）。离线或 API 失败时报错退出，不编数字、不编链接。
-输出 JSON：仓库、最新 Release tag、发布时间、下载链接、是否疑似 1.0 版。
-“是否 1.0 版”只按 tag/标题含不含 1.0 相关字样粗判，标题没写明时一律写“未核实”。
-退出码：0 成功；1 参数错误；2 网络/API 失败；3 未找到 Release。
+Requires the Python standard library (urllib) and access to GitHub. Reports the
+repository, latest tag, publish time, download links, and a 1.0 status hint as
+JSON. The hint only matches release tags and titles. Read the release notes
+before treating it as confirmation.
+
+Exit codes: 0 on success, 2 on network/API failure, 3 if no release was found.
+argparse also exits with code 2 for invalid arguments.
 """
 
 import argparse
@@ -31,10 +34,10 @@ def fetch_latest_release(repo, timeout=30):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="查 Neversink 过滤器最新 GitHub Release（离线报错，不编数）。"
+        description="Check the latest NeverSink filter release on GitHub."
     )
     parser.add_argument("--repo", default=DEFAULT_REPO,
-                        help="仓库，形如 NeverSinkDev/NeverSink-Filter-for-PoE2")
+                        help="Repository in OWNER/NAME form, such as NeverSinkDev/NeverSink-Filter-for-PoE2.")
     args = parser.parse_args(argv)
 
     try:

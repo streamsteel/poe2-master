@@ -1,34 +1,39 @@
-# Neversink 过滤器安装（精简提炼）
+# Install a NeverSink filter
 
-- 来源：POE2 1.0 开季冲锋研究第 4 节，核实日期 2026-12-08。
-- 状态：链接与安装路径**已核实**；1.0 版过滤器是否发布**未核实**，开服前用 `scripts/filter_update.py` 再查 GitHub Releases。
+Source notes from the PoE2 1.0 league-start research, section 4 (checked 2026-12-08). The source notes confirm the links and paths below, but 1.0 compatibility is unverified. Check the latest release with `scripts/filter_update.py` and read its notes before relying on it.
 
-## 链接（已核实）
+## Sources
 
-| 入口 | 链接 | 说明 |
+| Entry | Link | Notes |
 |---|---|---|
-| GitHub 项目（主） | https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2 | NeverSink 官方 README 原文出处；过滤器本体仓库 |
-| 最新 Release 下载 | https://github.com/NeverSinkDev/NeverSink-PoE2litefilter/releases/latest | README 原文给出的 lite 版最新 Release 链接 |
-| FilterBlade 定制站 | https://filterblade.xyz | 定制、预览、导出；Sync Auto 是付费功能 |
-| 官网过滤器榜单订阅页 | https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters | Follow 后自动更新，重启游戏生效；不可编辑、不可用样式 |
+| Main repository | [NeverSink-Filter-for-PoE2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) | Filter project and installation README |
+| Latest Lite release | [NeverSink-PoE2litefilter releases](https://github.com/NeverSinkDev/NeverSink-PoE2litefilter/releases/latest) | Download link from the project README |
+| Customization | [FilterBlade](https://filterblade.xyz) | Preview, edit, and export. Sync Auto is a paid feature. |
+| Follow a filter | [Official PoE filter listings](https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters) | Automatically updated but not editable and does not support styles. |
 
-## 安装（三选一，已核实）
+## Installation options
 
-1. **Follow 榜单（最省事）**：打开上面官网订阅页 → Follow 想用的严格度 → 重启游戏 → Esc → Options → Game → Filters 选择。自动更新，不能编辑。
-2. **FilterBlade 导出（推荐）**：filterblade.xyz → 切到 Path of Exile 2 → Login with PoE → Auto-Adjust 选 build → 设严格度 → Export filter to PoE（或下载 .filter 文件）。
-3. **手动下载**：GitHub Releases 下 `.filter` 文件 → 放到 `Documents\My Games\Path of Exile 2` **根目录**（不要放子文件夹，尤其不要放 `onlinefilters` 文件夹；Documents 被 OneDrive 移动过的话在 `OneDrive\Documents\My Games\Path of Exile 2`；Steam Deck / Linux 在 `steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2`）→ 游戏内 Esc → Options → Game → Filters 选择。手动文件**不自动更新**，每赛季至少重下一次。
+1. **Follow an official listing.** Follow a strictness level from the player profile, restart the game, and select the filter in **Esc → Options → Game → Filters**. Followed filters update automatically.
+2. **Export from FilterBlade.** Select Path of Exile 2, choose **Login with PoE**, select a build in **Auto-Adjust** and set strictness. Choose **Export filter to PoE** or download the resulting `.filter` file.
+3. **Install a local file.** Download a `.filter` file from GitHub Releases and place it in the root of the game's documents directory, not a subfolder or `onlinefilters`. Enable it under **Esc → Options → Game → Filters**. Download a fresh copy at least once per league, since local files do not update automatically.
 
-三种方式的机器可读版见 [assets/filter-install.json](../assets/filter-install.json)。
+| Platform | Game documents directory |
+|---|---|
+| Windows | `Documents/My Games/Path of Exile 2` |
+| Windows with Documents moved to OneDrive | `OneDrive/Documents/My Games/Path of Exile 2` |
+| Steam Deck or Linux (Steam compatibility prefix) | `steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2` |
+| PS5 or Xbox | Use an official Follow listing or FilterBlade Sync. FilterBlade does not offer console downloads. |
 
-## 严格度与更新
+The [machine-readable installation data](../assets/filter-install.json) lists the same options and paths.
 
-- 7 档：Soft → Very Strict；新手 / 开荒从 **Regular 或 Semi-Strict** 起手，掉落太吵再往上加。
-- 更新节奏（README 原文）：每个新赛季开始前 4–6 小时更新；之后每几周更新；开服后 7–14 天会再推一版跟经济走。
-- **1.0 版状态：未核实。** 截至 2026-12-01 的指南称 GGG 未发 1.0 过滤器信息、未见 NeverSink 关于 1.0 的表态。开服前必须再查 GitHub Releases 有无 1.0 版。
-- 主机（PS5 / Xbox）：不能放文件，只能用 Follow 或 FilterBlade Sync；FilterBlade 称无主机下载支持。
+## Strictness and updates
 
-## 其他过滤器（只列名，不展开，等开服后再更新）
+- The source lists seven strictness levels from Soft to Very Strict. Start with Regular or Semi-Strict for the campaign. Increase strictness when too much loot is shown.
+- The project README describes updates about 4–6 hours before league start, then every few weeks, with another economy-driven update 7–14 days after launch.
+- **1.0 status is unverified.** A 2026-12-01 guide had no GGG filter details or NeverSink announcement for 1.0. Recheck GitHub Releases before launch.
 
-- Filter of the Wandering Path（社区，更激进隐藏）
-- Greengroove's Filter（速刷向）
-- 官方内置 Lite 过滤器（游戏自带，最基础，不用下载）
+## Other filters
+
+- Filter of the Wandering Path is a community option that hides more items.
+- Greengroove's Filter targets fast mapping.
+- The built-in Lite filter is a basic option that requires no download.

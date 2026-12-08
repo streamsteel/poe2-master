@@ -1,1 +1,214 @@
-{"boss_thresholds":[{"dps":"3k-10k","note":"小怪一两下，Geonor 10-20 秒","stage":"Act 1（1-14 级）","survival":"抗性随手补，生命 300+"},{"dps":"15k-40k","note":"Jamanra 两阶段能打动","stage":"Act 2（14-29 级）","survival":"火/冰抗别空，生命 800+"},{"dps":"40k-80k","note":"Doryani 二阶段不刮痧","stage":"Act 3（30-42 级）","survival":"三抗尽量满，生命 1,500+"},{"dps":"80k-120k","note":"Tavakai 三形态能推进","stage":"Act 4（42-52 级）","survival":"三抗满，生命 2,000+"},{"dps":"120k-180k","note":"进图不卡，Atlas 前置 BOSS 能过","stage":"Interludes（52-64 级，0.5 结构；1.0 已移除）","survival":"三抗满，生命 2,500+"},{"dps":"50k-100k","note":"刚进异界，慢慢清","stage":"T1-T5 白黄图（65-69 级）","survival":"三抗满，EHP 2,000+"},{"dps":"100k-200k","note":"稀有怪 3-5 秒","stage":"T6-T10（70-74 级）","survival":"EHP 2,500+"},{"dps":"150k-300k","note":"稀有怪 1-3 秒","stage":"T11-T14（75-78 级）","survival":"EHP 3,000+"},{"dps":"200k-500k","note":"舒服刷；勉强清约 100k","stage":"T15（79 级）","survival":"EHP 3,000+，一层真防御"},{"dps":"1M+","note":"稀有怪秒，堆词缀不死","stage":"T15 重口味 / T16（80 级）","survival":"EHP 3,500+"},{"dps":"200k+","note":"机制为主，DPS 不是主因","stage":"试炼 BOSS（Zarokh / Trialmaster）","survival":"生命 3,000+ 或 ES 6,000"},{"dps":"500k+","note":"能过，但要走位","stage":"中阶巅峰（Xesht / Olroth / 模拟 / Kulemak）","survival":"生命 4,000+ 或 ES 8,000"},{"dps":"1M+","note":"灰燼仲裁者约 5M 血，1M DPS 约 5 秒理论，实战 10-20 秒","stage":"高阶巅峰（灰燼仲裁者 / 霧王）","survival":"生命 5,000+ 或 ES 10,000"},{"boss_hp_note":"GGG 没有公布任何 BOSS 的官方血量和官方 DPS 门槛。血量凡是标“约”的，都是社区单源估算，DPS 门槛是社区启发式（Switchblade / Timesaver / Metaroad / poe2hub 等），不是官方数值。灰燼仲裁者约 5M 血（常规）、Uber >22M（Switchblade 单源，未核实）。","dps":"5M","note":"基本通关所有内容，灰燼仲裁者理论 1 秒级","stage":"参考基准：500 万 DPS（PoB 全 buff 计算值口径）","survival":"—"}],"formula":{"crit_expectation":"1 + 暴击率 × (暴击倍率 - 1)","debuff":"感电、易伤、破甲、诅咒、暴露、冰冻/碎裂等敌人 Debuff 系数，全部乘进去算最终伤害，不是只算面板","dps":"DPS = (基础伤害 + 附加伤害 × 伤害效能) × (1 + Σ increased) × Π(1 + more) × 暴击期望 × 攻速 × 命中数 × 命中率 × 敌人 Debuff","increased_vs_more":"increased 是加法，more 是乘法。100% increased + 100% increased = ×3.0；40% more × 40% more = ×1.96，不是 ×1.8。increased 越多越稀释，more 永远不稀释，后期找 more（辅助宝石、升华、基石）比堆 increased 划算。","notes":["攻击基础看武器，法术基础看宝石等级；DoT 另算","法术：只有附加伤害部分乘伤害效能；攻击：基础+附加全部乘伤害效能","暴击是期望，不是必定。暴击率 45%、暴击倍率 250% 时，平均增伤 = 1 + 0.45 × 1.5 = ×1.675","命中率要算：POE2 新增距离惩罚，远了打不中；双持是两把武器合成一次命中，不是两次独立加成","DoT 不吃暴击倍率（除非特别说明），但吃初始命中的暴击"],"pipeline":["0 基础伤害（法术：宝石等级；攻击：武器）","1 附加伤害（flat；法术只附加部分乘效能）","2 伤害效能 Damage Effectiveness","3 increased / decreased（同类加总，一次乘上）","4 more / less（每条单独乘）","5 转化 Conversion","6 额外获得 Gain as Extra","7 暴击（期望）","8 敌人端（抗性、穿透、承受增伤、护甲）"]},"game_version":"0.5.5","martial_artist_prescreen":{"anchor_uniques":["Polcirkeln","艾利絲鐘琴","莫里奧·英維克圖斯","巧思"],"budget_note":"示例约束：装备 10D + 贵辅助宝石另加最多 10D，总上限 20D；不带法血 Mageblood；不加血脉宝石（艾利絲鐘琴在可用暗金清单里，按清单算，不再另加其他血脉宝石）。很多装备能自己做，自做装备不按市价计入预算，只计买不到的那部分。0.5.5 末期市价只作 0.5.5 验证参考，1.0 第一天要重算，不要拿它们去估 1.0 开服第一天。","constraints":["不带法血 Mageblood","贵辅助宝石可用，额外成本 +10D（装备 10D + 辅助另加最多 10D，总上限 20D）","血脉宝石不加（例外：艾利絲鐘琴在可用暗金清单里）","按毕业算，目标 BOSS = 灰燼仲裁者","暗金可用：Polcirkeln、艾利絲鐘琴、莫里奧·英維克圖斯、巧思"],"note":"0.5.5 数据预筛，不是 1.0 结论。1.0 天赋树大改、技能数值大改，0.5.5 的第一名到 1.0 可能直接垫底。预筛排名不等于 PoB 同底子排名，见 references。","target_boss":"灰燼仲裁者（Arbiter of Ash，82 级常规 / 84 级 Uber；0.5.5 抗性：火抗保留、冷易伤）","top3":[{"anchor":"Polcirkeln（受冻敌人可如冰冻般碎裂）→ 终 spike 耗冻对传奇 +425% more；灰燼仲裁者冷易伤，冷转 80-100%","damage_multiplier":{"L20":"125（波）/ 374（终 spike）","L26":"167 / 502","L30":"203 / 610"},"name":"冰川崩裂","name_en":"Glacial Cascade","rank":1,"supports":["元素軍械 II","重擊","近戰 II","集中區域","盲點"]},{"anchor":"艾利絲鐘琴（耗连击有概率得能量球）+ Polcirkeln（先驱链）","damage_multiplier":{"L20":"327","L26":"511","L30":"688"},"name":"閃現打擊","name_en":"Flicker Strike","rank":2,"supports":["近戰 II","盲點","連打帶跑","範圍集中","永續充能"]},{"anchor":"艾利絲鐘琴供能，霹靂閃耗球爆发","damage_multiplier":{"L20":"437","L26":"585","L30":"711"},"name":"霹靂閃","name_en":"Falling Thunder","rank":3,"supports":["新星投射物 I","登峰造極 II","盲點","彈射 II","戰爭鐵拳 II"]}],"verification_note":"PoB 同底子实测排名（Lv97，全部去水后 PinnacleSustained）：閃現打擊 594,541（不带法血）> 冰擊 192,343 > 暴風雨 119,272 > 霹靂閃 84,532 > 冰川崩裂 64,926 > 旋風擊 32,167。预筛排名与 PoB 排名不一致，原因是 pob2 未计入冰川崩裂 425% more 条件 payoff 与霹靂閃投射物 payoff，见 references/martial-artist-10d-prescreen.md。六种里没有任何一种达到“秒杀”（泛指 1 秒级）。上面这些数是同高配底子、去掉法血后的上限参考，不是 10D 造价下的 DPS，不要把它们说成“10D 武圣 DPS”。"},"method":{"order":["1 先算法，不先跑 PoB、不先抄攻略。用公式把技能 × 辅助宝石 × 暗金锚的组合逻辑算一遍，筛到几十到几百种","2 挑前 10 种（不足 10 就少，不能多），再用 PoB（pob2）验证是否合理","3 挑前 10 之前有问题先问玩家：是否用某暗金、是否接受贵的辅助宝石、是否加血脉宝石"],"pruning":["按 inc / more 排序插入尝试。明显不带增伤、或增伤比重低的辅助宝石直接排除，不用逐个跑 PoB","技能形态：蓄力完美时机类高伤但不适合刷子游戏，剧情/异界初期可用、毕业排除。形态要分阶段给结论，不是一刀切","成本与成长曲线：绑定暗金的技能先定锚（暗金数量固定）；查技能伤害成长曲线，曲线陡峭的是毕业技能；40 级还不显示/不成型的排除；一般 20-30 级是毕业时技能的等级区间；10D 拆开花，先定暗金锚再分配其余预算"],"validation":"用 PoB（pob2）验证前 10 种。标准：对照该阶段 BOSS 血量（DB 可查），能否秒杀该阶段 BOSS（“秒杀”只是泛指，不是字面 1 秒）。"},"note":"本文件所有数值均为 0.5.5 数据，核实日期 2026-12-08。1.0 数据待 2026-12-11 预下载后重抽、重算，0.5.5 排名不是 1.0 结论。","schema_version":"1.0.0","sources":["https://github.com/hivemindoverlord/poe2-mcp/blob/HEAD/docs/research/POE2_SPELL_DAMAGE_RESEARCH.md","https://github.com/hivemindoverlord/poe2-mcp/blob/HEAD/docs/research/POE2_ATTACK_DAMAGE_RESEARCH.md","https://poe2.stratlore.com/en/guides/damage-scaling-order-conversion-gain-as-extra/","https://jscalc-blog.com/poe-2-dps-calculator/","https://www.poewiki.net/index.php?title=Damage","https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/","https://timesaver.gg/blog/poe2-t15-dps-requirement-0-5-5"],"verified_date":"2026-12-08"}
+{
+  "boss_thresholds": [
+    {
+      "dps": "3k-10k",
+      "note": "Common mobs in one or two hits; Geonor in roughly 10–20 seconds.",
+      "stage": "Act 1 (levels 1–14)",
+      "survival": "Add resistances when available; 300+ life."
+    },
+    {
+      "dps": "15k-40k",
+      "note": "Can damage both Jamanra phases at a reasonable pace.",
+      "stage": "Act 2 (levels 14–29)",
+      "survival": "Some fire and cold resistance; 800+ life."
+    },
+    {
+      "dps": "40k-80k",
+      "note": "Can progress through Doryani’s second phase.",
+      "stage": "Act 3 (levels 30–42)",
+      "survival": "Cap elemental resistances where possible; 1,500+ life."
+    },
+    {
+      "dps": "80k-120k",
+      "note": "Can progress through Tavakai’s three forms.",
+      "stage": "Act 4 (levels 42–52)",
+      "survival": "Cap elemental resistances; 2,000+ life."
+    },
+    {
+      "dps": "120k-180k",
+      "note": "Comfortable entry to maps and sufficient damage for the Atlas prerequisite boss.",
+      "stage": "Interludes (levels 52–64, old 0.5 structure)",
+      "survival": "Cap elemental resistances; 2,500+ life."
+    },
+    {
+      "dps": "50k-100k",
+      "note": "Early maps at a deliberate pace.",
+      "stage": "T1–T5 (levels 65–69)",
+      "survival": "Cap elemental resistances; 2,000+ effective HP."
+    },
+    {
+      "dps": "100k-200k",
+      "note": "Rare monsters in roughly 3–5 seconds.",
+      "stage": "T6–T10 (levels 70–74)",
+      "survival": "2,500+ effective HP."
+    },
+    {
+      "dps": "150k-300k",
+      "note": "Rare monsters in roughly 1–3 seconds.",
+      "stage": "T11–T14 (levels 75–78)",
+      "survival": "3,000+ effective HP."
+    },
+    {
+      "dps": "200k-500k",
+      "note": "Comfortable clearing; about 100k at the low end.",
+      "stage": "T15 (level 79)",
+      "survival": "3,000+ effective HP and an additional defensive layer."
+    },
+    {
+      "dps": "1M+",
+      "note": "Fast rare-monster kills through harder modifiers.",
+      "stage": "Heavily modified T15 or T16 (level 80)",
+      "survival": "3,500+ effective HP."
+    },
+    {
+      "dps": "200k+",
+      "note": "Mechanics matter more than DPS alone.",
+      "stage": "Trial bosses (Zarokh and Trialmaster)",
+      "survival": "3,000+ life or 6,000 energy shield."
+    },
+    {
+      "dps": "500k+",
+      "note": "Clearable with movement and execution.",
+      "stage": "Mid-tier pinnacle (Xesht, Olroth, Simulacrum, Kulemak)",
+      "survival": "4,000+ life or 8,000 energy shield."
+    },
+    {
+      "dps": "1M+",
+      "note": "At an estimated 5M HP, 1M DPS implies about 5 seconds theoretical or 10–20 seconds in practice.",
+      "stage": "High-tier pinnacle (Arbiter of Ash and King in the Mists)",
+      "survival": "5,000+ life or 10,000 energy shield."
+    },
+    {
+      "boss_hp_note": "GGG did not publish official boss HP or DPS thresholds for this snapshot. The community guides give heuristics, not official figures. The Arbiter estimate of roughly 5M normal HP and over 22M Uber HP is attributed only to Switchblade and remains Unverified.",
+      "dps": "5M",
+      "note": "Approximate one-second theoretical normal Arbiter kill.",
+      "stage": "Reference: 5M DPS fully buffed in PoB",
+      "survival": "—"
+    }
+  ],
+  "formula": {
+    "crit_expectation": "1 + critical chance × (critical multiplier − 1)",
+    "debuff": "Factor in enemy shock, vulnerability, armour break, curses, exposure, and freeze or shatter effects where applicable. Do not use tooltip DPS as a final result.",
+    "dps": "DPS = (base damage + added damage × effectiveness) × (1 + sum of increased) × product(1 + more) × critical expectation × attack rate × hits × hit chance × enemy modifier",
+    "increased_vs_more": "Increased modifiers add and more modifiers multiply. Two 100% increased modifiers give ×3.0; two 40% more modifiers give ×1.96.",
+    "notes": [
+      "Use weapon damage for attacks, gem level for spells, and a separate damage-over-time model.",
+      "For spells apply effectiveness to added damage. For attacks apply it to weapon and added damage.",
+      "A 45% critical chance and 250% critical multiplier give an expected factor of 1.675.",
+      "Account for hit chance and distance. Validate how the chosen skill handles dual wielding.",
+      "Do not apply a separate critical multiplier to damage over time unless the effect specifies it. Check how the original hit is used."
+    ],
+    "pipeline": [
+      "0 Base damage (spell gem level or attack weapon damage)",
+      "1 Flat added damage",
+      "2 Damage effectiveness",
+      "3 Increased and decreased (add within applicable pools)",
+      "4 More and less (multiply individually)",
+      "5 Conversion",
+      "6 Gain as extra",
+      "7 Critical expectation",
+      "8 Enemy resistance, penetration, damage taken, and armour"
+    ]
+  },
+  "game_version": "0.5.5",
+  "martial_artist_prescreen": {
+    "anchor_uniques": [
+      "Polcirkeln",
+      "艾利絲鐘琴",
+      "莫里奧·英維克圖斯",
+      "巧思"
+    ],
+    "budget_note": "Example limit: 10 Divine for equipment plus 10 Divine for premium supports, no Mageblood, and no extra Lineage gems except the listed anchor. Track self-crafted equipment separately from purchased items. Historical 0.5.5 prices do not predict 1.0 Day 1.",
+    "constraints": [
+      "No Mageblood",
+      "Premium supports up to 10 Divine beyond the 10 Divine gear budget",
+      "No extra Lineage gems; the listed anchor is an explicit exception",
+      "Endgame Arbiter of Ash target",
+      "Use only the listed unique anchors"
+    ],
+    "note": "The 0.5.5 prescreen is not a 1.0 result. Its ranking differs from the PoB2 same-base comparison; see the reference.",
+    "target_boss": "Arbiter of Ash (normal level 82, Uber level 84; fire resistance and cold vulnerability reported for 0.5.5)",
+    "top3": [
+      {
+        "anchor": "Polcirkeln allows Chilled enemies to shatter as if Frozen. Consuming Freeze with the final spike can grant 425% more against a unique. The example uses 80–100% cold conversion.",
+        "damage_multiplier": {
+          "L20": "125 wave / 374 final spike",
+          "L26": "167 / 502",
+          "L30": "203 / 610"
+        },
+        "name": "冰川崩裂",
+        "name_en": "Glacial Cascade",
+        "rank": 1,
+        "supports": [
+          "元素軍械 II",
+          "重擊",
+          "近戰 II",
+          "集中區域",
+          "盲點"
+        ]
+      },
+      {
+        "anchor": "The listed Lineage gem can generate Power Charges from Combo consumption; Polcirkeln supports the Herald chain.",
+        "damage_multiplier": {
+          "L20": "327",
+          "L26": "511",
+          "L30": "688"
+        },
+        "name": "閃現打擊",
+        "name_en": "Flicker Strike",
+        "rank": 2,
+        "supports": [
+          "近戰 II",
+          "盲點",
+          "連打帶跑",
+          "範圍集中",
+          "永續充能"
+        ]
+      },
+      {
+        "anchor": "Generate charges with the listed Lineage gem and spend them on Falling Thunder.",
+        "damage_multiplier": {
+          "L20": "437",
+          "L26": "585",
+          "L30": "711"
+        },
+        "name": "霹靂閃",
+        "name_en": "Falling Thunder",
+        "rank": 3,
+        "supports": [
+          "新星投射物 I",
+          "登峰造極 II",
+          "盲點",
+          "彈射 II",
+          "戰爭鐵拳 II"
+        ]
+      }
+    ],
+    "verification_note": "Sustained DPS from the same level 97, high-end base without Mageblood: Flicker Strike 594,541; Ice Strike 192,343; Tempest Flurry 119,272; Falling Thunder 84,532; Glacial Cascade 64,926; Whirling Assault 32,167. Unmodeled Glacial Cascade and Falling Thunder effects are discussed in the reference. No roughly one-second kill was observed. These are not 10 Divine loadout results."
+  },
+  "method": {
+    "order": [
+      "1 Rank skill, support, and anchor combinations mathematically before simulating.",
+      "2 Verify at most ten qualifying results in PoB2.",
+      "3 Confirm the unique requirement, support budget, and Lineage gem preference before ranking."
+    ],
+    "pruning": [
+      "Remove low-impact supports before PoB2.",
+      "Judge skill shape by target stage; a slow charge skill may suit early progression rather than endgame.",
+      "Choose the unique anchor first. Check skill growth and readiness for the target stage. Endgame gem levels typically fall in the 20–30 example band. Reserve anchor costs before dividing the remaining budget."
+    ],
+    "validation": "Compare the top combinations in PoB2 against a sourced stage benchmark, with uncertainty around boss HP and kill time."
+  },
+  "note": "Historical 0.5.5 snapshot checked 2026-12-08. Re-extract and verify 1.0 data before reusing a numerical ranking.",
+  "schema_version": "1.0.0",
+  "sources": [
+    "https://github.com/hivemindoverlord/poe2-mcp/blob/HEAD/docs/research/POE2_SPELL_DAMAGE_RESEARCH.md",
+    "https://github.com/hivemindoverlord/poe2-mcp/blob/HEAD/docs/research/POE2_ATTACK_DAMAGE_RESEARCH.md",
+    "https://poe2.stratlore.com/en/guides/damage-scaling-order-conversion-gain-as-extra/",
+    "https://jscalc-blog.com/poe-2-dps-calculator/",
+    "https://www.poewiki.net/index.php?title=Damage",
+    "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/",
+    "https://timesaver.gg/blog/poe2-t15-dps-requirement-0-5-5"
+  ],
+  "verified_date": "2026-12-08"
+}

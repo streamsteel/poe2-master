@@ -1,39 +1,39 @@
-# 评分表与输出模板（精简提炼）
+# Outlier scorecard and report template
 
-- 来源：POE2 REA 超模预判实操流程第 5–6 节，核实日期 2026-12-08。
-- 状态：评分规则**已核实**（流程定义）；每项的具体分数须等 1.0 数据出来后打，当前无已打分项。
+These thresholds define the project's 2026-12-08 screening rubric, not scores measured for 1.0 candidates. See the [machine-readable scorecard](../assets/rea-scoring.json).
 
-## 评分表
+## Scorecard
 
-每个可疑项按 5 个维度打分，每项 0–2 分，总分 10 分。完整表见 [assets/rea-scoring.json](../assets/rea-scoring.json)。
+Score each dimension from 0 to 2 for a maximum of 10.
 
-| 维度 | 0 分 | 1 分 | 2 分 |
+| Dimension | 0 | 1 | 2 |
 |---|---|---|---|
-| 数值离群度 | 与中位数差异 < 15% | 差异 15–50% | 差异 > 50% 或数值明显写错 |
-| 机制新颖度 | 旧机制小改 | 新机制，但可解释 | 全新机制，无先例，无法用旧经验判断 |
-| 验证成本 | 需毕业装才能验证 | 开荒装可验证 | 白装 / 低成本可验证 |
-| 变现速度 | 需终局才能变现 | 开荒期可变现 | 开服第一天可变现 |
-| 热修风险 | GGG 很可能立即修 | 可能修，但不一定立即 | 机制本身合法，修了也是数值微调 |
+| Numerical deviation | Less than 15% from the median | 15–50% from the median | More than 50% from the median or an apparent data-entry error |
+| Mechanical novelty | Small change to an existing mechanic | New but explainable mechanic | No known precedent |
+| Verification cost | Requires endgame gear | Testable with league-start gear | Testable with normal gear or a low budget |
+| Time to monetize | Requires endgame | Can be monetized during league start | Can be monetized on opening day |
+| Hotfix risk | Likely immediate fix | May be fixed later | Intended mechanic where only tuning appears likely |
 
-**排序规则**：总分 >= 7 进 Top 20；5–6 分进观察名单；< 5 分直接放弃。
+A score of 7 or more qualifies for Top 20 consideration after PoB2 verification. Scores of 5–6 go on the watchlist. Discard scores below 5.
 
-## 输出模板
+## Report template
 
 ```markdown
-## REA 可疑清单 — 1.0（日期：____）
+## POE2 balance outliers — patch and date
 
-| # | 类型 | 名称 | 可疑点 | 离群度 | PoB2 验算 | 开服验证 | 评分 | 结论 |
+| # | Type | Name | Signal and source | Deviation | PoB2 status | Launch evidence | Score | Decision |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 技能 | 瓦斯之箭 | 爆炸伤害上调 | 高 | [PoB2未模拟] / DPS ____ | 待验证 | __/10 | 观察 / 跟进 / 放弃 |
+| 1 | Skill | 瓦斯之箭 | Explosion damage increased in the patch notes | Unverified | [PoB2 not simulated] | Pending | Not scored | Watch |
 
-### 事实 / 推演 / 推测划分
-- 事实：抄自补丁说明原文 / dat 原文，带来源
-- 推演：逻辑链条从事实出发，收益数字写“未核实”
-- 推测：尚未证实，标 [推测，未证实]，附依据、来源、不确定性、验证方法
+- Fact — cite the patch, original data row, or observed result.
+- Inference — explain the reasoning; mark unmeasured upside Unverified.
+- Speculation — mark Unverified, explain what would verify it, and exclude it from decisions.
 ```
 
-## 验证标准
+Use `[PoB2未模拟]` for the same status in Chinese responses.
 
-- 验证通过：ninja 价格涨幅 > 50% 且有主播实测视频佐证 → 可以跟进。
-- 验证失败：价格不动 / 主播实测是垃圾 / GGG 已热修 → 立即放弃，不要恋战。
-- 无法验证：48 小时内无任何价格 / 实测数据 → 从 Top 20 移除，放观察名单。
+## Verification criteria
+
+- **Passed** — poe.ninja price increase exceeds 50% and recorded gameplay confirms the candidate. Follow up.
+- **Failed** — the price signal is absent, testing disproves the candidate, or a hotfix invalidates it. Discard.
+- **Unverified** — no useful price or gameplay data after 48 hours. Move it from the Top 20 to the watchlist.

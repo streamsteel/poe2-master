@@ -1,1 +1,57 @@
-{"dimensions":[{"id":"outlier","name":"数值离群度","scores":{"0":"与中位数差异 < 15%","1":"差异 15-50%","2":"差异 > 50% 或数值明显写错"}},{"id":"novelty","name":"机制新颖度","scores":{"0":"旧机制小改","1":"新机制，但可解释","2":"全新机制，无先例，无法用旧经验判断"}},{"id":"verify_cost","name":"验证成本","scores":{"0":"需毕业装才能验证","1":"开荒装可验证","2":"白装 / 低成本可验证"}},{"id":"monetize_speed","name":"变现速度","scores":{"0":"需终局才能变现","1":"开荒期可变现","2":"开服第一天可变现"}},{"id":"hotfix_risk","name":"热修风险","scores":{"0":"GGG 很可能立即修","1":"可能修，但不一定立即","2":"机制本身合法，修了也是数值微调"}}],"name":"rea-scoring","rule":"每维 0-2 分，总分 10 分；总分 >= 7 进 Top 20；5-6 分进观察名单；< 5 分直接放弃。","thresholds":{"top20_min":7,"watchlist_min":5},"verified_date":"2026-12-08","version":"1.0.0"}
+{
+  "dimensions": [
+    {
+      "id": "outlier",
+      "name": "Numerical deviation",
+      "scores": {
+        "0": "Less than 15% from the median",
+        "1": "15–50% from the median",
+        "2": "More than 50% from the median or an apparent data-entry error"
+      }
+    },
+    {
+      "id": "novelty",
+      "name": "Mechanical novelty",
+      "scores": {
+        "0": "Small change to an existing mechanic",
+        "1": "New but explainable mechanic",
+        "2": "No known precedent"
+      }
+    },
+    {
+      "id": "verify_cost",
+      "name": "Verification cost",
+      "scores": {
+        "0": "Requires endgame gear",
+        "1": "Testable with league-start gear",
+        "2": "Testable with normal gear or a low budget"
+      }
+    },
+    {
+      "id": "monetize_speed",
+      "name": "Time to monetize",
+      "scores": {
+        "0": "Requires endgame",
+        "1": "Can be monetized during league start",
+        "2": "Can be monetized on opening day"
+      }
+    },
+    {
+      "id": "hotfix_risk",
+      "name": "Hotfix risk",
+      "scores": {
+        "0": "Likely immediate fix",
+        "1": "May be fixed later",
+        "2": "Intended mechanic where only tuning appears likely"
+      }
+    }
+  ],
+  "name": "rea-scoring",
+  "rule": "Each dimension scores 0–2, up to 10 total. Scores of 7 or more qualify for Top 20 consideration after PoB2 verification. Scores of 5–6 go on the watchlist. Discard scores below 5.",
+  "thresholds": {
+    "top20_min": 7,
+    "watchlist_min": 5
+  },
+  "verified_date": "2026-12-08",
+  "version": "1.0.0"
+}

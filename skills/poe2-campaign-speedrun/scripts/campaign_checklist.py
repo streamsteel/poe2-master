@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""POE2 剧情速通检查点工具：按当前等级输出下一步。
+"""Find the next PoE2 campaign zones and level checkpoints.
 
-用法：
-    python3 campaign_checklist.py --level 28
-    python3 campaign_checklist.py --level 35 --json
-    python3 campaign_checklist.py --level 14 --route assets/campaign-route.json
-    python3 campaign_checklist.py --list-checkpoints
+Run from the skill directory:
+    python3 scripts/campaign_checklist.py --level 28
+    python3 scripts/campaign_checklist.py --level 35 --json
+    python3 scripts/campaign_checklist.py --level 14 --route assets/campaign-route.json
+    python3 scripts/campaign_checklist.py --list-checkpoints
 
-依赖：仅 Python 3.8+ 标准库（argparse / json / pathlib / sys）。
-数据：默认读同 skill 下 assets/campaign-route.json；Act 5-6 为 PENDING_GGPK，
-      不输出编造的路线，只提示待补。
+Requires Python 3.8+ and the standard library. Uses the bundled route by
+default and reports PENDING_GGPK for Acts 5–6 instead of inventing a route.
 
-退出码：
-    0  正常输出
-    1  参数错误（如等级超出 1-100）
-    2  路线数据文件缺失或损坏
-    3  未找到匹配的下一步（数据缺口，如等级已超 Act 4 范围且 Act 5-6 待补）
+Exit codes:
+    0  Output available
+    1  Level outside 1–100
+    2  Invalid CLI usage, or missing or invalid route data
+    3  No matching next zone
 """
 import argparse
 import json
@@ -28,7 +27,7 @@ LEVEL_MIN, LEVEL_MAX = 1, 100
 
 
 def load_route(path: Path) -> dict:
-    """读路线 JSON；文件缺失或损坏时报清原因并退出码 2。"""
+    """Read route JSON or report a data-file error and exit with status 2."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -41,7 +40,7 @@ def load_route(path: Path) -> dict:
 
 
 def flatten_zones(route: dict) -> list:
-    """把各章区域摊平成按等级排序的列表，跳过 PENDING_GGPK 的章。"""
+    """Return all known zones sorted by level, excluding PENDING_GGPK acts."""
     zones = []
     for act in route.get("acts", []):
         if act.get("status") == "PENDING_GGPK":
@@ -53,7 +52,7 @@ def flatten_zones(route: dict) -> list:
 
 
 def next_steps(route: dict, level: int, limit: int = 5) -> dict:
-    """返回当前等级的下一步：下一个未到等级的区域 + 最近检查点。"""
+    """Return upcoming zones and checkpoints at or above the current level."""
     zones = flatten_zones(route)
     upcoming = [z for z in zones if z.get("level", 0) >= level][:limit]
     checkpoints = route.get("level_checkpoints", [])
@@ -80,14 +79,14 @@ def next_steps(route: dict, level: int, limit: int = 5) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="POE2 剧情速通检查点：按当前等级输出下一步（Act 1-4，Act 5-6 待补）。"
+        description="Find the next POE2 campaign steps by level (Acts 1–4; Acts 5–6 pending)."
     )
-    parser.add_argument("--level", type=int, default=None, help="当前角色等级（1-100）")
+    parser.add_argument("--level", type=int, default=None, help="Current character level (1–100)")
     parser.add_argument("--route", type=Path, default=DEFAULT_ROUTE,
-                        help="路线 JSON 路径（默认 assets/campaign-route.json）")
-    parser.add_argument("--json", action="store_true", help="输出 JSON（默认人类可读文本）")
-    parser.add_argument("--limit", type=int, default=5, help="列出接下来多少个区域（默认 5）")
-    parser.add_argument("--list-checkpoints", action="store_true", help="只列出全部等级检查点")
+                        help="Route JSON path (defaults to assets/campaign-route.json)")
+    parser.add_argument("--json", action="store_true", help="Print JSON instead of human-readable text")
+    parser.add_argument("--limit", type=int, default=5, help="Number of upcoming zones to show (default: 5)")
+    parser.add_argument("--list-checkpoints", action="store_true", help="List all level checkpoints without suggesting a route")
     args = parser.parse_args(argv)
 
     route = load_route(args.route)

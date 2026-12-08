@@ -1,40 +1,28 @@
 #!/usr/bin/env python3
-"""POE2 最高 DPS 筛选计算器：按公式算 DPS，并按 inc/more 剪枝排序。
+"""Calculate and prune PoE2 DPS candidates before PoB2 verification.
 
-用法：
-    python3 dps_calc.py --help
-    python3 dps_calc.py --input candidates.json
-    python3 dps_calc.py --input candidates.json --json
-    python3 dps_calc.py --input candidates.json --top 10 --min-more 0.20
-    python3 dps_calc.py --example
+Run from the skill directory:
+    python3 scripts/dps_calc.py --input candidates.json --top 10 --min-more 0.20 --json
+    python3 scripts/dps_calc.py --example
 
-输入 JSON 格式（每项一个候选组合）：
-    {"candidates": [{"name": "閃現打擊", "base_damage": 1000,
+Input schema (one object per candidate):
+    {"candidates": [{"name": "Flicker Strike", "base_damage": 1000,
       "flat_added": 200, "damage_effectiveness": 1.0,
       "increased_pct": 250, "more": [0.25, 0.40],
       "crit_chance": 0.45, "crit_multiplier": 2.5,
       "attack_speed": 1.8, "hits_per_attack": 1,
       "hit_chance": 0.95, "debuff": 1.2}]}
 
-公式：
-    DPS = (基础伤害 + 附加伤害 × 伤害效能) × (1 + Σ increased)
-        × Π(1 + more) × 暴击期望 × 攻速 × 命中数 × 命中率 × Debuff
-    暴击期望 = 1 + 暴击率 × (暴击倍率 - 1)
+DPS = (base + added × effectiveness) × (1 + sum(increased))
+    × product(1 + more) × critical expectation × speed × hits × accuracy
+    × enemy modifier. Critical expectation is 1 + chance × (multiplier - 1).
 
-剪枝规则（先算法、后 PoB）：
-    * more 总乘数低于 --min-more 对应的阈值、或 more 列表为空的候选标为 pruned
-      （明显不带增伤、或增伤比重低的辅助直接排除，不用逐个跑 PoB）。
-    * 候选不足 --top 个时照实输出，不凑数。
+Candidates below the combined more-damage threshold are pruned. Return
+fewer than --top results if there are not enough qualifying candidates.
 
-依赖：仅 Python 3.8+ 标准库（argparse / json / math / pathlib / sys）。
-      不联网，不下载数据，不编造数值：所有输入必须由调用方提供，
-      缺失字段时报错退出，不用默认值猜。
-
-退出码：
-    0  正常输出
-    1  参数错误
-    2  输入文件缺失或 JSON 解析失败
-    3  输入结构错误（缺少 candidates / 候选字段缺失或非法）
+Requires Python 3.8+ and the standard library. No network or guessed inputs.
+Exit status: 0 success, 1 invalid options, 2 missing or invalid input file
+or CLI usage, and 3 invalid candidate structure.
 """
 import argparse
 import json
@@ -71,7 +59,7 @@ EXAMPLE = {
 
 
 def calc_dps(c: dict) -> dict:
-    """按公式逐项计算，返回分项与总 DPS。"""
+    """Calculate each factor and return the factors and total DPS."""
     base = c["base_damage"] + c["flat_added"] * c["damage_effectiveness"]
     inc = 1.0 + c["increased_pct"] / 100.0
     more_mult = math.prod(1.0 + m for m in c["more"])
@@ -89,7 +77,7 @@ def calc_dps(c: dict) -> dict:
 
 
 def validate(candidates) -> None:
-    """校验输入结构；字段缺失或非法时报清原因，退出码 3。"""
+    """Validate candidate objects and explain missing or invalid fields."""
     if not isinstance(candidates, list) or not candidates:
         print("错误：输入 JSON 须含非空 candidates 数组。", file=sys.stderr)
         sys.exit(3)
@@ -112,7 +100,7 @@ def validate(candidates) -> None:
 
 
 def rank(candidates, top: int, min_more: float) -> dict:
-    """算 DPS、剪枝、排序。pruned 的不进前 10，只列原因。"""
+    """Calculate DPS, rank qualifying candidates, and explain pruning decisions."""
     scored = [calc_dps(c) for c in candidates]
     kept, pruned = [], []
     for s in scored:
@@ -137,14 +125,14 @@ def rank(candidates, top: int, min_more: float) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="POE2 最高 DPS 筛选：按公式算 DPS，按 inc/more 剪枝排序，挑前 10。"
+        description="Rank POE2 candidates by calculated DPS after pruning low more-damage results."
     )
-    parser.add_argument("--input", type=Path, default=None, help="候选组合 JSON 文件路径")
-    parser.add_argument("--top", type=int, default=10, help="输出前几名（默认 10，不足照实输出）")
+    parser.add_argument("--input", type=Path, default=None, help="Path to the candidate JSON file")
+    parser.add_argument("--top", type=int, default=10, help="Maximum number of ranked candidates (default: 10)")
     parser.add_argument("--min-more", type=float, default=0.20,
-                        help="more 总增伤剪枝阈值（默认 0.20，即低于 20%% more 总增伤的候选直接排除）")
-    parser.add_argument("--example", action="store_true", help="用内置示例候选跑一遍（演示用）")
-    parser.add_argument("--json", action="store_true", help="输出 JSON（默认人类可读文本）")
+                        help="Minimum combined more damage (default: 0.20, or 20%%)")
+    parser.add_argument("--example", action="store_true", help="Run the bundled demonstration candidates")
+    parser.add_argument("--json", action="store_true", help="Print JSON instead of human-readable text")
     args = parser.parse_args(argv)
 
     if args.top < 1:

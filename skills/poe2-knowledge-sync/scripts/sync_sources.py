@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""每日同步脚本：检查公开来源可达性，去重后写入本地 sqlite，不放云端。
+"""Check the listed public sources and deduplicate explicitly supplied URLs in SQLite.
 
-用法：
+Usage:
     python3 scripts/sync_sources.py [--db knowledge.db] [--add URL ...] [--check-only]
     python3 scripts/sync_sources.py --help
 
-依赖：仅 Python 标准库（urllib、sqlite3）。不下载整站，不爬完整直播。
-默认行为：检查 assets/sync-sources.json 里的全部源；--add 给出的 URL 按 source+url
-去重入库；--check-only 只检查可达性，不写库。
-退出码：0 全部源可达；1 参数错误；2 部分或全部源不可达（结果 JSON 里列出 failed）。
-注意：只同步公开来源；不存账号凭证与私人信息；0.5 内容入库时标注版本，1.0 复核前不进正式结论。
+Uses the Python standard library (urllib and sqlite3). It checks URLs from
+assets/sync-sources.json without crawling their contents. Explicit --add links
+are inserted once per source and URL. --check-only makes no database changes.
+Only sync public links. Do not store account credentials or personal data.
+
+Exit codes: 0 when all sources are reachable, 1 if the source list cannot be
+loaded, and 2 when a source fails. argparse uses 2 for invalid arguments.
 """
 
 import argparse
@@ -51,14 +53,14 @@ def load_sources():
 
 
 def check_url(url, timeout=20):
-    """返回 (status, http_code, error)。status 为 ok / fail。"""
+    """Return (status, http_code, error), with status set to ok or fail."""
     req = urllib.request.Request(url, method="HEAD",
                                  headers={"User-Agent": "poe2-knowledge-sync/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return "ok", resp.status, ""
     except urllib.error.HTTPError as exc:
-        # 有些站拒 HEAD，改 GET 再试一次；仍失败则记 fail。
+        # A server that rejects HEAD may accept GET. Record failure if the retry fails.
         try:
             req2 = urllib.request.Request(url, method="GET",
                                           headers={"User-Agent": "poe2-knowledge-sync/1.0",
@@ -73,12 +75,12 @@ def check_url(url, timeout=20):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="检查 POE2 公开来源可达性，去重写入本地 sqlite。"
+        description="Check public PoE2 sources and record deduplicated URLs in local SQLite."
     )
-    parser.add_argument("--db", default=str(DEFAULT_DB), help="sqlite 数据库路径（默认 knowledge.db）")
+    parser.add_argument("--db", default=str(DEFAULT_DB), help="SQLite database path (default: knowledge.db in the skill directory).")
     parser.add_argument("--add", nargs="*", default=[], metavar="URL",
-                        help="本次新增入库的 URL（按 source+url 去重）")
-    parser.add_argument("--check-only", action="store_true", help="只检查可达性，不写库")
+                        help="Public URLs to add, deduplicated by source and URL.")
+    parser.add_argument("--check-only", action="store_true", help="Check reachability without writing the database.")
     args = parser.parse_args(argv)
 
     try:
@@ -113,7 +115,7 @@ def main(argv=None):
                      now, res["status"], res["http"]),
                 )
             for url in args.add:
-                # URL 归属到域名匹配的源，未匹配的归为 custom。
+                # Associate the URL with a known source or label it custom.
                 source_name = next((s["name"] for s in sources if s["url"].split("/")[2] in url),
                                    "custom")
                 cur = conn.execute(

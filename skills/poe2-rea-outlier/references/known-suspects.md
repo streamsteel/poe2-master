@@ -1,29 +1,28 @@
-# 1.0 已知可疑苗头清单
+# Historical 1.0 candidates
 
-- 来源：POE2 REA 实操流程第 9 节 + 1.0 补丁说明中文版（poe2db.tw 收录，译自腾讯中文版 PN），核实日期 2026-12-08。
-- 状态：**全部未核实**。来自补丁说明原文的数值是**事实**（抄原文）；来自社区传闻的全部是**推测**，标 `[推测，未证实]`，不进正式结论。
+This candidate list was recorded on 2026-12-08 from the project's outlier workflow and the Chinese translation of the 1.0 patch notes indexed by poe2db.tw. Keep the localized names so they can be checked against the source. Numerical changes reported in patch notes are facts about those notes, not proof of an outlier in the live game. The candidate outcomes are unverified.
 
-## 来自补丁说明原文（事实，抄原文数值）
+## Candidates from patch notes
 
-| 名称 | 类型 | 原文改动 |
+| Localized name | Type | Reported change |
 |---|---|---|
-| 瓦斯之箭 | 技能 | 爆炸与毒云伤害大幅上调 |
-| 瓦斯榴彈 | 技能 | 全方位上调 |
-| 龍卷旋風 | 技能 | 全等级物理伤害总增约 50% |
-| 電能彈藥 | 技能 | 5 阶，感电几率总增约 400%，连锁两次 |
-| 瘟疫使者 | 技能 | 储存上限 4% → 6%，上限数值上调 |
-| 旋龍 | 技能 | 80–232% → 65–171%（被砍，反向排除，不要囤相关装） |
+| 瓦斯之箭 | Skill | Explosion and poison cloud damage increased substantially |
+| 瓦斯榴彈 | Skill | Broad buffs across the skill |
+| 龍卷旋風 | Skill | Approximately 50% more physical damage across all levels |
+| 電能彈藥 (formerly 震爆彈藥) | Skill | Tier 5; approximately 400% more chance to shock and chains twice |
+| 瘟疫使者 | Skill | Storage cap raised from 4% to 6%; maximum value increased |
+| 旋龍 | Skill | 80–232% to 65–171%; a reduction, so exclude from this buff screen |
 
-## 来自社区传闻（推测，未证实）
+## Community claims (unverified)
 
-| 名称 | 类型 | 传闻内容 | 验证方法 |
+| Name | Type | Claim | Verification |
 |---|---|---|---|
-| Ripwire | 暗金 | 授技能倍率传闻很高 | 待 GGPK dat 核实 |
-| Redblade Banner | 暗金 | 护甲加成上调、战吼相关加成 | 待 GGPK dat 核实 |
-| Fallen Formation | 暗金 | 加精魂、队友吃护甲、战旗光环自动生效 | 待 GGPK dat 核实 |
-| Blueflame Bracers | 暗金 | 100% 火转冰 + 冷伤害可贡献点燃强度 | 待 GGPK dat 核实 |
-| Beetlebite | 暗金 | 甲虫群吃尸体后冲向敌人爆炸，可破甲 | 待 GGPK dat 核实 |
-| Thunderep | 暗金 | 跳跃落地触发雷霆冲击 + 额外余震 | 待 GGPK dat 核实 |
-| 冻结 Build | 流派 | Fragmentation Rounds 转冰伤 + 消耗冻结二次爆炸等组合超模 | 待开服实测 |
+| Ripwire | Unique | High multiplier on its granted skill | Check the original data export |
+| Redblade Banner | Unique | Higher armour bonus and warcry bonuses | Check the original data export |
+| Fallen Formation | Unique | Additional Spirit, armour for allies, and automatic banner aura | Check the original data export |
+| Blueflame Bracers | Unique | 100% fire-to-cold conversion, with cold damage contributing to ignite magnitude | Check the original data export |
+| Beetlebite | Unique | Beetles consume corpses and charge enemies before exploding; may break armour | Check the original data export |
+| Thunderep | Unique | A lightning impact on landing, plus an extra aftershock | Check the original data export |
+| Freeze build | Build | Cold conversion on Fragmentation Rounds and a second explosion when consuming Freeze | Test regular gameplay after launch |
 
-以上传闻在 dat 核实前不得写入正式结论，不得据此下重注。
+Do not include community claims in conclusions or buy items on that basis. Verify them in local data or regular gameplay and keep unsupported claims in **Speculation**.

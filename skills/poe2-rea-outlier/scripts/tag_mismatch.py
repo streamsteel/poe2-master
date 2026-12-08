@@ -1,38 +1,34 @@
 #!/usr/bin/env python3
-"""Tag 错配检测脚本：输入技能 tag 与辅助宝石 tag，找出不该吃的辅助能吃上的组合。
+"""Flag possible mismatches between skill tags and support gem requirements.
 
-用法：
+Usage:
     python3 scripts/tag_mismatch.py --input tags.json [--out result.json]
     python3 scripts/tag_mismatch.py --help
 
-依赖：仅 Python 标准库。
-输入 JSON 格式：
-    {
-      "skills": [{"name": "旋龍", "tags": ["近战", "范围"]}, ...],
-      "supports": [{"name": "元素穿透", "tags": ["法术", "元素"], "applies_to": ["法术"]}, ...],
-      "links": [{"skill": "旋龍", "support": "元素穿透"}, ...]
-    }
-    links 缺失时，对每个技能 × 每个辅助都检查一遍。
-判定：某辅助的 applies_to 含某个 tag，而该技能的 tags 里没有这个 tag，
-      且该 tag 不在 allowlist 里，则记为错配嫌疑。
-退出码：0 成功；1 参数错误；2 输入文件读取/格式错误。
-注意：输出只是“嫌疑”，不是定罪；必须进 PoB2 验算再进游戏实测。
+Requires only the Python standard library. Input is a JSON object containing
+skills (name and tags), supports (name, tags, and applies_to), and optional
+links (skill and support names). If links is empty or missing, check every
+skill/support pair. Flag a required tag if it is missing from both the skill
+tags and the allowlist.
+
+Results are candidates for PoB2 and regular gameplay checks, not proof of
+compatibility. Exit status 0 means success and 2 means a usage or input error.
 """
 
 import argparse
 import json
 import sys
 
-# 明确不算错配的通用 tag：几乎所有技能都可接受的辅助类型。
+# These common tags are excluded from mismatch checks. Preserve the data locale.
 ALLOWLIST = {"持续时间", "范围", "速度"}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="检测技能 tag 与辅助宝石 tag 的错配嫌疑。"
+        description="Flag possible mismatches between skill and support gem tags."
     )
-    parser.add_argument("--input", required=True, help="输入 JSON 文件路径")
-    parser.add_argument("--out", help="把结果写到该 JSON 文件（不写则只打印）")
+    parser.add_argument("--input", required=True, help="Path to the input JSON file.")
+    parser.add_argument("--out", help="Also save the results to this JSON file.")
     args = parser.parse_args(argv)
 
     try:

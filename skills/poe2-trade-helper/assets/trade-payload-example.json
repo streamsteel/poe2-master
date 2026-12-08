@@ -1,1 +1,38 @@
-{"_meta":{"league":"Conquerors of Wraeclast","league_note":"联赛名待开服核实；开服后以 ninja leagues 端点返回的第一个为准","mode":"securable（一口价）","mode_note":"只给一口价购买链接，不走密语议价","note":"示例 payload，仅演示结构；实际提交到官网 trade2 页面完成。不要提供 POESESSID。","trade2_search_api":"POST https://www.pathofexile.com/api/trade2/search/poe2/Conquerors of Wraeclast","trade2_url":"https://www.pathofexile.com/trade2/search/poe2/Conquerors of Wraeclast","verified":"payload 结构已核实（Trade2 公开格式）；1.0 联赛名未核实","verified_at":"2026-12-08"},"query":{"name":"神聖石","stats":[{"filters":[],"type":"and"}],"status":{"option":"online"},"trade_filters":{"filters":{"price":{"max":1.1,"min":0.9,"option":"divine"}}},"type":""},"sort":{"price":"asc"}}
+{
+  "_meta": {
+    "league": "Conquerors of Wraeclast",
+    "league_note": "Provisional league name. Confirm it on Trade2 after launch and cross-check with the first poe.ninja leagues result.",
+    "mode": "securable (fixed price)",
+    "mode_note": "Use fixed-price offers only; do not negotiate by whisper.",
+    "note": "Example payload shape only. Use the official Trade2 page to submit a search. Do not provide POESESSID.",
+    "trade2_search_api": "POST https://www.pathofexile.com/api/trade2/search/poe2/Conquerors of Wraeclast",
+    "trade2_url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors of Wraeclast",
+    "verified": "Public Trade2 payload shape reviewed; the 1.0 league name is unverified.",
+    "verified_at": "2026-12-08"
+  },
+  "query": {
+    "name": "神聖石",
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "online"
+    },
+    "trade_filters": {
+      "filters": {
+        "price": {
+          "max": 1.1,
+          "min": 0.9,
+          "option": "divine"
+        }
+      }
+    },
+    "type": ""
+  },
+  "sort": {
+    "price": "asc"
+  }
+}

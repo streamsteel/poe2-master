@@ -1,71 +1,47 @@
-# REA 实操流程（精简提炼）
+# Balance outlier screening from client data
 
-- 来源：POE2 REA 超模装备 / 技能预判实操流程（内部知识库），核实日期 2026-12-08。
-- 状态：**已核实**流程本身；流程产出的具体可疑项在 1.0 客户端放出前全部是**未核实**。
-- 工具来源：
-  - poe2-toolkit：https://github.com/rajtik76/poe2-toolkit
-  - pathofexile-dat：SnosMe/pathofexile-dat
-  - PathOfBuilding-PoE2：https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2
-  - RePoE：https://github.com/repoe-fork/repoe
-  - morluto/rea：https://github.com/morluto/rea
+This workflow was documented on 2026-12-08. It explains how to screen candidates from authorized local data. It does not verify any specific 1.0 candidate or client behavior.
 
-## 0. 一句话结论
+## What client metadata can support
 
-能预判一半，算不出来的别硬算。数值超模、tag 错配、转换叠加、触发循环能算；掉落率异常与真 BUG 算不出来。
-
-## 1. 客户端里有什么，没有什么
-
-| 在客户端里（能逆向拿到） | 不在客户端里（逆向拿不到） |
+| Available in local exports | Requires other evidence |
 |---|---|
-| 技能基础伤害、Added Damage Effectiveness、攻速、暴击、投射物数、范围、冷却、法力消耗 | 最终掉落率（神圣石掉率、某暗金掉率的具体 roll 点） |
-| 辅助宝石的倍率、tag、限制条件 | 服务器端经济调控、掉落权重实时热修 |
-| 暗金全部词缀、基底、等级需求、掉落等级 DropLevel | 某个 BOSS 必掉 / 限时掉落的服务器开关 |
-| 词缀池、词缀权重 spawnWeights、词缀等级 / 标签 | 玩家行为数据、ninja 实时价格 |
-| 天赋树节点数值、升华、基石 | 真 BUG 的触发条件（内存、发包、服务器校验逻辑） |
+| Skill damage, added damage effectiveness, attack speed, critical strike chance, projectile count, area, cooldown, and mana cost | Actual Divine Orb and unique item drop rates |
+| Support gem multipliers, tags, and declared restrictions | Live drop weights, economic adjustments, and hotfixes |
+| Unique modifiers, base types, level requirements, and `DropLevel` | Server-side boss guarantees and time-limited drops |
+| Modifier pools, `spawnWeights`, levels, and tags | Player behavior and live poe.ninja prices |
+| Passive values, ascendancies, and keystones | Actual behavior not represented in exported data |
 
-客户端给的是“设计数值”，服务器给的是“实际概率”。
+A design parameter in a local client export is not a measured server probability.
 
-## 2. 时间窗口（1.0，已核实）
+## Local inputs and tools
 
-| 时间点 | 事件 |
+- Export only the read-only data tables needed for the comparison. Use [poe2-toolkit](https://github.com/rajtik76/poe2-toolkit) or its `SnosMe/pathofexile-dat` dependency where applicable. [ggpk-explorer](https://github.com/juddisjudd/ggpk-explorer) is an optional read-only browser for GGPK and POE2 Bundle assets; do not copy its GPL-3.0 code.
+- Keep two versioned exports with the same schema. The diff script expects a JSON object keyed by section, where each section is an object keyed by a stable ID (for example, `{"skills":{"skill_1":{"dps":100}}}`).
+- [RePoE](https://github.com/repoe-fork/repoe) provides examples; the optional `--demo` is a current export versus an empty baseline, not real patch evidence.
+- Use [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) for simulation. Confirm its patch version first.
+
+## Review checklist
+
+1. Compare skill IDs, unique names, modifier IDs, support gem IDs, and passive node IDs. Track additions, removals, and value changes separately.
+2. Screen comparable skills. The script flags more than 30% above the median yellow and more than 50% red. Also review unusual level scaling, added damage effectiveness above 200% on skills without low attack speed, and area or projectile counts more than twice those of comparable skills.
+3. Review support multipliers, declared tag compatibility, and new Lineage, merged, and removed support gems. A suspected mismatch is a data signal, not proof of usable behavior.
+4. Prioritize uniques that grant skills, then numerically unusual uniques and notable interactions between normal game mechanics.
+5. Review tier-1 rolls, new modifier pools, and crafting rule changes in the actual patch source. The historical examples include one randomly transferred modifier, a requirement for at least four eligible modifiers before fracturing, a modifier explicitly excluded from fracturing, and new reforging options. Verify the item or currency names against the player's locale before presenting them.
+6. Check intended damage conversion, gain-as-extra modifiers, minion scaling, auras, and reservation. Keep the review to documented mechanics and read-only metadata.
+7. Treat `DropLevel`, `spawnWeights`, monster metadata, and vendor recipes as indirect evidence only. Do not compute actual server drop rates from them.
+8. Simulate normal, league-start, and endgame gear in PoB2. A candidate must be an outlier in all three tiers to enter the Top 20. Unsupported modifiers stay `[PoB2 not simulated]` (`[PoB2未模拟]` for Chinese reports).
+9. For the first 48 hours, check poe.ninja hourly and seek recorded gameplay tests. Prioritize early community tests in the first 12 hours, then check creator tests and hotfix announcements daily. Treat information from older builds as stale if a hotfix changes the mechanic.
+10. Follow up only when price and gameplay evidence agree, discard failed candidates, and move unverified candidates out of the Top 20 after 48 hours.
+
+## Historical launch plan
+
+The original 2026-12-08 notes recorded these planned times for 1.0. They are not current schedule guarantees or observed launch results.
+
+| Recorded time | Planned event |
 |---|---|
-| 2026-12-10 23:00 PST / 北京时间 2026-12-11 15:00 | 服务器关闭，停机 12 小时供预下载 |
-| 2026-12-11 11:00 PST / 北京时间 2026-12-12 03:00 | 1.0 正式开服，六章 + Shadow + Duelist + 征服者赛季 |
-| 开服后 0–12 小时 | 信息差最大窗口，盯 ninja 价格异动 + 前 5 大主播实测 |
-| 开服后 12–48 小时 | 主流攻略站公布掉落表 / 强度排名，清单失效 |
-| 开服后 48 小时以后 | GGG 第一波热修，重新 diff 热修后的客户端 |
-
-REA 的价值全在预下载到开服这 12 小时。
-
-## 3. 10 步流程
-
-1. 拿两个版本做 diff 基线（技能 ID、暗金名、词缀 ID、辅助宝石 ID、天赋节点 ID）。
-2. 技能 DPS 离群值检测：同类技能 DPS 高出中位数 >30% 标黄、>50% 标红；Added Damage Effectiveness >200% 且攻速不低；基础伤害跨等级成长异常；冷却 0、无消耗、可连锁触发自身；范围 / 投射物数比同类高 2 倍以上。
-3. 辅助宝石筛查：倍率离群、tag 错配、新血脉宝石、合并型宝石、删除型宝石。
-4. 暗金筛查：授技能暗金优先，其次数值离群，再次机制联动型。
-5. 词缀与做装筛查：T1 词缀数值上调、新词缀池、规则改动（溶剂一次只转 1 条随机词缀；破溃宝珠要求至少 4 条可分裂词缀；渎灵词缀注明无法被分裂；重铸新工艺）。
-6. 机制 tag 错配与转换叠加检测：技能 tag vs 辅助 tag、伤害转换链、获得额外伤害叠加、触发链、召唤物缩放、光环 / 保留。
-7. 掉落相关只能间接推断：查 DropLevel、spawnWeights、怪物元数据、商店配方；算不出具体掉率。
-8. PoB2 验算（防幻觉闸门）：数字必须出自 PoB2，查不到标 `[PoB2未模拟]`；三档（白装、开荒装、毕业装）都离群才进 Top 20。
-9. 开服验证（0–48 小时）：ninja 价格每小时一次；主播每天一次；社区实测 12 小时内重点刷；GGG 热修公告每天一次。
-10. 决策与风控：验证通过再跟进；失败立即放弃；48 小时无数据移出 Top 20。
-
-## 4. 1.0 已知苗头（截至 2026-12-08，全部待验证）
-
-以下来自 1.0 补丁说明中文版原文或社区传闻，**不是定论**，只是第 2–4 步要优先查的项：
-
-- 瓦斯之箭：爆炸伤害与毒云伤害大幅上调（见补丁说明原文）。
-- 瓦斯榴彈：全方位上调。
-- 龍卷旋風：全等级物理伤害总增约 50%。
-- 電能彈藥（原震爆彈藥）：5 阶，感电几率总增约 400%，连锁两次。
-- 瘟疫使者：储存上限 4% → 6%，上限数值上调。
-- 旋龍：80–232% → 65–171%（被砍，反向排除）。
-- 社区传闻待 dat 核实：Ripwire 授技能倍率、Redblade Banner 护甲上调、Fallen Formation、Blueflame Bracers、Beetlebite、Thunderep —— 全部标 `[推测，未证实]`，见 [known-suspects.md](known-suspects.md)。
-
-## 5. 常见失败模式
-
-把推测当事实、数值算错、提前重仓、掉率硬算、工具版本错、抄 GPL 代码。见 SKILL.md。
-
-## 补充工具：GGPK 浏览器
-
-- juddisjudd/ggpk-explorer — https://github.com/juddisjudd/ggpk-explorer — 用 Rust 写的 GGPK 与 POE2 Bundle 资源浏览器，解包前先用它浏览游戏文件里有哪些数据表与资源，再决定抽哪张表。来源：`knowledge/github-poe2-仓库清单.md`（2026-12-08 核实：59 stars，Rust）。License：GPL-3.0（2026-12-08 GitHub API 核实）。本 skill 只用它浏览 GGPK 结构，不复制其代码。
+| 2026-12-10 23:00 PST / 2026-12-11 15:00 Beijing time | Server shutdown ahead of a 12-hour preload |
+| 2026-12-11 11:00 PST / 2026-12-12 03:00 Beijing time | 1.0 launch with six acts, Shadow, Duelist, and the Conquerors league |
+| First 12 hours after launch | Highest-priority window for price movement and creator tests |
+| 12–48 hours after launch | Recheck candidates as published drop tables and build rankings become available |
+| After 48 hours | Re-run the local comparison when a hotfix is available |

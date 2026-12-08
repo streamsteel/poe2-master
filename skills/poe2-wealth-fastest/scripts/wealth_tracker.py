@@ -1,22 +1,17 @@
 #!/usr/bin/env python3
-"""wealth_tracker.py — POE2 开季财富目标追踪（示例目标 50 Divine）。
+"""Track a PoE2 league-start Divine Orb target and local checklist.
 
-用法：
-    python3 wealth_tracker.py [--state PATH] [--target N] [--have N]
-                              [--divine-price CNY] [--check ID] [--list]
-                              [--reset-checklist]
-    python3 wealth_tracker.py --help
+Run from the skill directory:
+    python3 scripts/wealth_tracker.py --state wealth-state.json --target 50 --have 12
+    python3 scripts/wealth_tracker.py --check d1-bd
+    python3 scripts/wealth_tracker.py --list
 
-依赖：仅 Python 标准库（argparse、json、os）。
-退出码：0 成功；1 参数错误；2 状态文件读写失败。
+Uses only the Python standard library and does not access the network or
+account credentials. The 50 Divine target and historical CNY prices in
+references/wealth-50d-sources.md are examples. Pass --divine-price only
+when a CNY calculation is needed. Progress is saved in the local state file.
 
-说明：
-- 示例目标：开服 2 天内赚 50 Divine（约 1000 元，按开服首日 D 价
-  16.9–27 元估算，仅作示例，玩家可自行改目标）。
-- D 价来自公开报道拼表（见 references/wealth-50d-sources.md），不是官方价；
-  未提供 --divine-price 时不换算人民币，绝不编一个价格。
-- 财富数字一律按低值打折，不取峰值当计划；清单打勾存入本地 JSON。
-- 不联网、不爬取、不碰账号凭证。
+Exit codes: 0 success, 1 invalid input, 2 invalid CLI usage or state file error.
 """
 
 import argparse
@@ -24,9 +19,9 @@ import json
 import os
 import sys
 
-DEFAULT_TARGET = 50.0          # 示例目标：50 Divine
-DEFAULT_DIVINE_PRICE_LOW = 16.9   # 元/D（拼表低值，见 references）
-DEFAULT_DIVINE_PRICE_HIGH = 27.0  # 元/D（拼表高值，见 references）
+DEFAULT_TARGET = 50.0          # Example 50 Divine target
+DEFAULT_DIVINE_PRICE_LOW = 16.9   # Historical low estimate in CNY per Divine (see reference)
+DEFAULT_DIVINE_PRICE_HIGH = 27.0  # Historical high estimate in CNY per Divine (see reference)
 
 DEFAULT_CHECKLIST = [
     {"id": "d1-bd", "day": "Day1", "task": "选定低造价速通流派（三选一：榴彈 / 圖騰 / 召喚），开服前等最终补丁说明再定",
@@ -63,21 +58,21 @@ def save_state(path, state):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="追踪 POE2 开季财富示例目标（50 Divine），算还差多少 D / 元，"
-                    "管理 Day1 / Day2 清单。"
+        description="Track a POE2 league-start Divine target, estimate the remaining amount, "
+                    "and manage a Day 1/Day 2 checklist."
     )
     ap.add_argument("--state", default="wealth-state.json",
-                    help="状态文件路径，默认 wealth-state.json")
+                    help="Local state file path (default: wealth-state.json)")
     ap.add_argument("--target", type=float, default=None,
-                    help="目标 Divine 数，默认 50（示例目标）")
+                    help="Divine Orb target (default example: 50)")
     ap.add_argument("--have", type=float, default=None,
-                    help="当前已有 Divine 数")
+                    help="Current Divine Orb total")
     ap.add_argument("--divine-price", type=float, default=None,
-                    help="当前 D 价（元/D）；不提供则不换算人民币")
-    ap.add_argument("--check", metavar="ID", help="把清单某项打勾（按 id）")
-    ap.add_argument("--uncheck", metavar="ID", help="取消清单某项的勾")
-    ap.add_argument("--list", action="store_true", help="只列出清单并退出")
-    ap.add_argument("--reset-checklist", action="store_true", help="重置清单为默认")
+                    help="Input CNY per Divine Orb; if omitted, skip the CNY calculation")
+    ap.add_argument("--check", metavar="ID", help="Mark the checklist item complete by ID")
+    ap.add_argument("--uncheck", metavar="ID", help="Mark the checklist item incomplete by ID")
+    ap.add_argument("--list", action="store_true", help="Include the checklist in the output")
+    ap.add_argument("--reset-checklist", action="store_true", help="Reset the checklist to its defaults")
     args = ap.parse_args(argv)
 
     try:
