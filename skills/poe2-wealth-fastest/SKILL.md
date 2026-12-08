@@ -1,113 +1,86 @@
 ---
 name: poe2-wealth-fastest
-description: 帮玩家规划 POE2 开季最快累计游戏财富：给 5 种赚钱方式、Day1 / Day2 行动清单，并追踪一个示例目标。Use when 玩家问开服头两天怎么最快赚钱、哪种方式适合自己，或要对照清单逐项执行、算还差多少 Divine 时。触发关键词：赚钱、最快财富、50D、Day1、Day2、刷图、差价、做装、开季清单。数字一律注明来源自述、按低值打折，不取峰值当计划。
+description: >-
+  Compares Path of Exile 2 league-start currency strategies and tracks Day 1
+  and Day 2 progress toward a Divine Orb target. Use for mapping, crafting,
+  trading, league-start checklists, or a 50 Divine planning example.
 license: MIT
+compatibility: The local progress tracker requires Python 3.
 metadata:
   author: poe2-master contributors
   version: "1.0.0"
 ---
 
-# poe2-wealth-fastest
+# PoE2 League-Start Wealth Planning
 
-只做一件事：给开季最快财富的通用规划——5 种方式 + Day1 / Day2 清单 +
-示例目标追踪。1.0 北京时间 2026-12-12 凌晨 3 点上线，六章直线剧情。
+Help the player choose one primary strategy and one secondary option.
+Track a player-defined in-game Divine target, such as the 50 Divine example,
+without promising earnings.
 
-## 红线
+## Guardrails
 
-- 红线：事实 / 推演 / 推测 三层必须分开。事实只抄官方来源原文；
-  推演标依据、不保证收益；推测一律标 未核实，绝不能把推测当事实用，
-  更不能按推测建议玩家囤货。
-- 财富数字一律注明来源自述、按低值打折，不取峰值当计划。同一玩法
-  不同来源的数字互相打架时，取低值做底线预期。
-- 绝不让用户发 POESESSID。本 skill 不需要任何凭证。
-- 绝不教复制 / 无限刷等真 BUG 利用。机制 / 漏洞类玩法只做信息整理，
-  不教具体利用步骤；是否违规以 GGG 官方口径为准。
-- GPL-3.0 的 pob4agents 只借鉴思路，不抄代码。本 skill 未复制其代码或
-  大段文本。
-- 不要把 0.5 / 0.5.5 的价格、路线、点法当 1.0 事实写；1.0 待验证的写
-  PENDING_GGPK / 未核实。0.5 的速通时间、到 T15 小时数只作操作熟练度
-  参照，不能直接套用到六章的 1.0。
-- 数字不确定的机制、未建模的词条，标 [PoB2未模拟]，只列事实，不给结论。
+- Separate **Fact** (official source), **Inference** (an explained
+  conclusion, not a guarantee), and **Speculation** (unsupported and
+  unsuitable for stockpiling recommendations). Label missing evidence
+  **Unverified** or `PENDING_GGPK` if waiting on game data.
+- Attribute all yield figures, note whether they are self-reported, and
+  plan around conservative values rather than jackpots. Do not reuse
+  historical prices, route times, or passive allocations as 1.0 facts.
+- Mark effects not represented in PoB2 `[PoB2 not simulated]`
+  (`[PoB2未模拟]` in Chinese output). Do not infer returns from them.
+- Never request `POESESSID` or any other credential. Report suspected
+  exploits without reproduction or execution steps, and use GGG guidance
+  for the applicable rules. The GPL-3.0 pob4agents project informed the
+  design, but no code was copied.
 
-## 示例目标
+Respond in the user’s language and retain exact in-game names for the
+player’s client locale when needed.
 
-示例目标：开服 2 天内赚 50 Divine（约 1000 元，按开服首日 D 价
-16.9–27 元估算，仅作示例，玩家可自行改目标）。D 价是拼表价，
-不是官方价：千岛趋势页已 404，未找到 0.1 第一天原表；16.9 元来自
-什么值得买 2026-09-28（闪回开服头几天），27 元来自同文（去年 9 月
-免费体验期初），20 元来自 17173 国服开服一周报道。引用时注明出处
-和赛季。前提是第一天就卖、别囤 Divine，因为 D 价几天内会快速回落。
+## Workflow
 
-## 5 种方式（摘要，详情见 references）
+1. Confirm the player's time, experience, starting funds, and Divine target.
+   Refer to the source notes before citing progress or historical prices.
+2. Compare fast mapping, market pricing, starter crafting, legitimate new
+   league mechanics, and racing to maps. Choose one primary approach,
+   such as a single Atlas mechanic, and one compatible secondary approach.
+3. Open the bundled Day 1 and Day 2 checklist. From this skill directory,
+   use `scripts/wealth_tracker.py` via Python to check off steps and update
+   the player's Divine total.
+4. Refresh prices for the current league via `poe2-ninja-economy` rather
+   than stockpiling based on old data. During the first 72 hours, revisit
+   campaign time, mechanic results, and hotfixes.
+5. Stop when the target is reached or the plan expires. If evidence
+   invalidates a strategy, update the checklist rather than promising
+   recovery of projected returns.
 
-1. 快速過圖刷圖：速通 → 直冲首领 → 到 T15 → 专精一个机制
-   （祭壇 / 遠征 / 深淵 三选一）。适合操作熟练、能连续玩、清图快的玩家。
-2. 交易差價：交易所低买高卖，適合没时间长时间刷图、愿意看 ninja
-   价格图的玩家；最适合 Agent 做的方向（查价、盯盘、定价）。
-3. 做裝賺錢：便宜底材 + 精髓 / 褻瀆詞 / 預兆量产过渡装出售；唯一跨
-   B站、YouTube、devilcatpoe 三方互相印证的思路。开服头几天是唯一窗口。
-4. 機制 / 漏洞利用：新机制信息差、定价错位。收益最高、风险最高、
-   最容易被热修，一夜归零是常态，不适合当作唯一计划。
-5. 熟練度路線：比别人早进图、早卖 Day 1 装备。零启动资金，是其他
-   四种方式的前提；框架不失效，具体路线失效。
-
-## 步骤
-
-1. 读 `references/wealth-50d-sources.md`，确认目标口径与数字来源。
-2. 按玩家情况选一种主方式（只选一个机制专精，别分散点舆图天赋），
-   再配一种并行方式（通常是交易差價）。
-3. 对照 `assets/wealth-50d-checklist.json` 的 Day1 / Day2 清单逐项执行，
-   用脚本打勾。
-4. 每天用 ninja 经济 API（见 poe2-ninja-economy）重看新联赛价格，
-   不要按 0.5 的币种清单囤货。
-5. 开服后 72 小时逐项验证：速通重测、机制实测对照、热修跟踪、失效复核。
-6. 目标达成或过期即停，不要按“70,000D jackpot”“单图 82D”这类
-   彩票标题做计划。
-
-## 示例
-
-查看当前进度（示例目标 50D，已有 12D，D 价 20 元）：
+## Examples
 
 ```bash
-python3 scripts/wealth_tracker.py --have 12 --divine-price 20
+# List the Day 1 and Day 2 checklist.
+python3 scripts/wealth_tracker.py --state ./wealth-state.json --list
+
+# Record 12 Divine toward the example 50 Divine target.
+python3 scripts/wealth_tracker.py --state ./wealth-state.json --target 50 --have 12
+
+# Mark the build selection as complete.
+python3 scripts/wealth_tracker.py --state ./wealth-state.json --check d1-bd
 ```
 
-把 Day1 选流派一项打勾：
+The tracker writes progress to the selected state path. Pass
+`--divine-price 20` only to calculate a hypothetical CNY equivalent
+from that user-supplied input, not as a current market quote.
 
-```bash
-python3 scripts/wealth_tracker.py --check d1-bd
-```
+## Output format
 
-只列清单：
+State the primary and secondary strategies, Day 1 and Day 2 actions,
+key assumptions, and evidence gaps. The tracker reports `target_divine`,
+`have_divine`, `remaining_divine`, `progress_pct`, and
+`checklist_done`. Without `--divine-price` it does not calculate a
+CNY equivalent. Checklist task strings and status messages may be in
+Chinese. Exit status 1 indicates invalid input and 2 indicates a state
+file read or write failure (or invalid command-line syntax).
 
-```bash
-python3 scripts/wealth_tracker.py --list
-```
+## References
 
-## 输出格式
-
-脚本输出 JSON，例如：
-
-```json
-{
-  "ok": true,
-  "target_divine": 50,
-  "have_divine": 12,
-  "remaining_divine": 38,
-  "progress_pct": 24.0,
-  "divine_price_cny": 20,
-  "remaining_cny": 760.0,
-  "checklist_done": "1/8"
-}
-```
-
-未提供 `--divine-price` 时不换算人民币，绝不编一个价格。
-参数错误退出码 1，状态文件读写失败退出码 2。
-
-## 来源 / Credits
-
-- 总汇与口径：`references/wealth-50d-sources.md`（核实日期 2026-12-08）
-- 完整清单与 5 种方式详情：`assets/wealth-50d-checklist.json`
-- 1.0 机制与漏洞推演（事实 / 推演 / 推测划分）：wealth/04-1.0机制与漏洞推演.md
-- 公开视频攻略来源：DevilCat / 小吉《從0開始到灰燼仲裁者解說》
-  （B站 / YouTube 公开视频）；devilcatpoe.com（粉丝 AI 整理站，非官方）
+- [Wealth example and source notes](references/wealth-50d-sources.md) for the historical 50 Divine scenario, source caveats, and launch checks.
+- [Strategy and checklist data](assets/wealth-50d-checklist.json) for Day 1 and Day 2 steps.

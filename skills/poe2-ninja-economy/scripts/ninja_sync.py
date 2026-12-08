@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""ninja_sync.py — 同步 poe.ninja POE2 官方经济 API 数据到本地 sqlite。
+"""Store public poe.ninja PoE2 economy snapshots in local SQLite.
 
-用法：
-    python3 ninja_sync.py [--league LEAGUE] [--type TYPE] [--db PATH]
-                          [--cache-dir DIR] [--no-cache] [--list-types]
-    python3 ninja_sync.py --help
+Usage:
+    python3 scripts/ninja_sync.py [--league LEAGUE] [--type TYPE] [--db PATH]
+                                  [--cache-dir DIR] [--no-cache]
+    python3 scripts/ninja_sync.py --list-types
+    python3 scripts/ninja_sync.py --help
 
-依赖：仅 Python 标准库（urllib、sqlite3、argparse、json）。
-退出码：0 成功；1 参数错误；2 网络/HTTP 失败（离线时报错，不编造数字）；
-        3 数据写入失败。
+Requires the Python standard library. Uses public economy endpoints only.
+When --league is absent, uses the first league returned by the API. Local
+snapshots are cached for five minutes. PoE2 data refreshes roughly hourly.
 
-说明：
-- 只调 ninja 官方公开的经济 API，不碰 builds / profiles 等内部 API。
-- 官方缓存约 5 分钟，POE2 约每小时刷新；本脚本本地缓存 5 分钟，
-  每小时以上才建议重新同步，轮询更快是浪费。
-- 联赛名不硬编码：未指定 --league 时取 leagues 端点返回的第一个联赛。
-- 离线或 HTTP 失败时退出码 2，只输出错误信息，绝不编造价格数字。
+This script uses exchange overview even when given a stash type. Use the
+public stash item overview directly for unique items, as described in the API
+guide. Exit codes: 0 on success, 2 on a failed fetch or invalid arguments,
+and 3 on a database write failure. Never invent missing prices.
 """
 
 import argparse
@@ -29,7 +28,7 @@ import urllib.request
 
 BASE = "https://poe.ninja/poe2/api/economy"
 USER_AGENT = "poe2-master/1.0 (contact: poe2-master local tool)"
-CACHE_TTL_SECONDS = 300  # 官方响应 HTTP 缓存约 5 分钟
+CACHE_TTL_SECONDS = 300  # Approximate upstream HTTP cache lifetime
 
 EXCHANGE_TYPES = [
     "Currency", "Fragments", "Abyss", "UncutGems", "LineageSupportGems",
@@ -44,7 +43,7 @@ STASH_TYPES = [
 
 
 def fetch_json(url, cache_dir, use_cache=True):
-    """取 URL 的 JSON；命中 5 分钟缓存时返回缓存内容。失败抛 RuntimeError。"""
+    """Fetch JSON, using the five-minute cache when available. Raise RuntimeError on failure."""
     cache_path = None
     if cache_dir:
         safe = url.replace("https://", "").replace("/", "_").replace("?", "_") \
@@ -98,19 +97,19 @@ def init_db(db_path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="同步 poe.ninja POE2 官方经济 API（leagues / exchange "
-                    "overview）到本地 sqlite。只用公开经济端点，不碰 builds 内部 API。"
+        description="Store public poe.ninja PoE2 economy data in local SQLite. "
+                    "Does not access internal builds endpoints."
     )
-    ap.add_argument("--league", help="联赛名；不指定时取 leagues 端点返回的第一个")
+    ap.add_argument("--league", help="League name (default: first item returned by the leagues endpoint).")
     ap.add_argument("--type", default="Currency",
-                    help="exchange type，默认 Currency（见 --list-types）")
+                    help="Exchange category (default: Currency). See --list-types.")
     ap.add_argument("--db", default="ninja-economy.sqlite",
-                    help="sqlite 输出路径，默认 ninja-economy.sqlite")
+                    help="SQLite output path (default: ninja-economy.sqlite).")
     ap.add_argument("--cache-dir", default=".ninja-cache",
-                    help="本地缓存目录，默认 .ninja-cache")
-    ap.add_argument("--no-cache", action="store_true", help="忽略本地缓存，强制请求")
+                    help="Local cache directory (default: .ninja-cache).")
+    ap.add_argument("--no-cache", action="store_true", help="Skip the local cache and fetch from the API.")
     ap.add_argument("--list-types", action="store_true",
-                    help="列出已知的 exchange / stash type 并退出")
+                    help="List known exchange and stash categories without fetching.")
     args = ap.parse_args(argv)
 
     if args.list_types:

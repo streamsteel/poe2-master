@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""DPS 离群值检测脚本：输入技能理论 DPS 列表，按同类中位数算离群程度。
+"""Rank theoretical skill DPS by deviation from the category median.
 
-用法：
+Usage:
     python3 scripts/dps_outlier.py --input skills.json [--out result.json]
     python3 scripts/dps_outlier.py --help
 
-依赖：仅 Python 标准库。
-输入 JSON 格式：
-    {"skills": [{"name": "瓦斯之箭", "category": "弓", "dps": 12345}, ...]}
-    或直接一个列表 [{"name": ..., "category": ..., "dps": ...}, ...]。
-    category 缺失时全部技能归为同一类；dps 必须是数字。
-判定：高出同类中位数 >30% 标黄（yellow），>50% 标红（red），其余为 normal。
-退出码：0 成功；1 参数错误；2 输入文件读取/格式错误。
-注意：输出的只是“可疑”排序，不是结论；定论必须过 PoB2 验算，查不到标 [PoB2未模拟]。
+Requires only the Python standard library. Accepts a list of skill objects
+or a JSON object with a skills list. Each skill needs a name and numeric dps.
+Missing category values are grouped together.
+
+A value more than 30% above the median is yellow, more than 50% is red, and
+all others are normal. Treat the results as candidates for PoB2 verification,
+not confirmed damage. Exit status 0 means success and 2 means a usage or input
+error.
 """
 
 import argparse
@@ -46,10 +46,10 @@ def load_input(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="检测技能 DPS 离群值：>30% 标黄，>50% 标红。"
+        description="Flag skill DPS above its category median: >30% yellow, >50% red."
     )
-    parser.add_argument("--input", required=True, help="输入 JSON 文件路径")
-    parser.add_argument("--out", help="把结果写到该 JSON 文件（不写则只打印）")
+    parser.add_argument("--input", required=True, help="Path to the input JSON file.")
+    parser.add_argument("--out", help="Also save the results to this JSON file.")
     args = parser.parse_args(argv)
 
     try:

@@ -1,52 +1,56 @@
-# 升华清单（精简提炼）
+# Ascendancy snapshot
 
-- 来源：POE2 全部升華（poe2db.tw，客户端 GGPK / RePoE 导出，版本 0.5.5），核实日期 2026-12-08。
-- 状态：0.5.5 的 23 个升华、8 个职业**已核实**；1.0 新增 4 个升华完整数值**未核实**，标 `PENDING_GGPK`。
-- 读法：每升华先列重要天赋（notable），再列全部节点；小天赋是路径上的加成，重要天赋才是机制。完整节点表见原知识库文件，机器可读版见 [assets/build-template.json](../assets/build-template.json)。
+The 0.5.5 snapshot was checked against the poe2db.tw client GGPK/RePoE
+export on 2026-12-08. It records 23 ascendancies across eight classes.
+Exact localized names are listed alongside English identifiers for players
+using a Chinese client. The node counts include minor passives as well as
+the more consequential notables.
 
-## 0.5.5 已核实（23 个，8 职业）
+## Verified in 0.5.5
 
-| 职业 | 升华 | 节点 | 重要天赋 |
+| Class | Ascendancy | Nodes | Notables |
 |---|---|---|---|
-| 戰士 Warrior | 泰坦 Titan | 14 | 8 |
-| 戰士 Warrior | 戰爭使者 Warbringer | 14 | 8 |
-| 戰士 Warrior | 奇塔弗工匠 Smith_of_Kitava | 23 | 18 |
-| 女術者 Sorceress | 風暴編織者 Stormweaver | 16 | 10 |
-| 女術者 Sorceress | 時空幻術師 Chronomancer | 15 | 8 |
-| 女術者 Sorceress | 瓦拉什塔門徒 Disciple_of_Varashta | 22 | 17 |
-| 女巫 Witch | 獄火師 Infernalist | 18 | 11 |
-| 女巫 Witch | 血法師 Blood_Mage | 16 | 9 |
-| 女巫 Witch | 巫妖 Lich | 15 | 9 |
-| 女巫 Witch | 深淵妖巫 Abyssal_Lich | 16 | 9 |
-| 傭兵 Mercenary | 女巫獵人 Witchhunter | 13 | 8 |
-| 傭兵 Mercenary | 古靈軍團 Gemling_Legionnaire | 15 | 8 |
-| 傭兵 Mercenary | 智勇軍師 Tactician | 18 | 10 |
-| 遊俠 Ranger | 銳眼 Deadeye | 16 | 8 |
-| 遊俠 Ranger | 追獵者 Pathfinder | 23 | 8 |
-| 僧侶 Monk | 祈靈者 Invoker | 18 | 9 |
-| 僧侶 Monk | 夏烏拉侍僧 Acolyte_of_Chayula | 21 | 10 |
-| 僧侶 Monk | 武聖 Martial_Artist | 15 | 8 |
-| 女獵人 Huntress | 亞馬遜 Amazon | 16 | 9 |
-| 女獵人 Huntress | 儀式行者 Ritualist | 17 | 8 |
-| 女獵人 Huntress | 魂靈行者 Spirit_Walker | 15 | 9 |
-| 德魯伊 Druid | 先知 Oracle | 16 | 8 |
-| 德魯伊 Druid | 薩滿 Shaman | 14 | 8 |
+| Warrior (戰士) | Titan (泰坦) | 14 | 8 |
+| Warrior (戰士) | Warbringer (戰爭使者) | 14 | 8 |
+| Warrior (戰士) | Smith_of_Kitava (奇塔弗工匠) | 23 | 18 |
+| Sorceress (女術者) | Stormweaver (風暴編織者) | 16 | 10 |
+| Sorceress (女術者) | Chronomancer (時空幻術師) | 15 | 8 |
+| Sorceress (女術者) | Disciple_of_Varashta (瓦拉什塔門徒) | 22 | 17 |
+| Witch (女巫) | Infernalist (獄火師) | 18 | 11 |
+| Witch (女巫) | Blood_Mage (血法師) | 16 | 9 |
+| Witch (女巫) | Lich (巫妖) | 15 | 9 |
+| Witch (女巫) | Abyssal_Lich (深淵妖巫) | 16 | 9 |
+| Mercenary (傭兵) | Witchhunter (女巫獵人) | 13 | 8 |
+| Mercenary (傭兵) | Gemling_Legionnaire (古靈軍團) | 15 | 8 |
+| Mercenary (傭兵) | Tactician (智勇軍師) | 18 | 10 |
+| Ranger (遊俠) | Deadeye (銳眼) | 16 | 8 |
+| Ranger (遊俠) | Pathfinder (追獵者) | 23 | 8 |
+| Monk (僧侶) | Invoker (祈靈者) | 18 | 9 |
+| Monk (僧侶) | Acolyte_of_Chayula (夏烏拉侍僧) | 21 | 10 |
+| Monk (僧侶) | Martial_Artist (武聖) | 15 | 8 |
+| Huntress (女獵人) | Amazon (亞馬遜) | 16 | 9 |
+| Huntress (女獵人) | Ritualist (儀式行者) | 17 | 8 |
+| Huntress (女獵人) | Spirit_Walker (魂靈行者) | 15 | 9 |
+| Druid (德魯伊) | Oracle (先知) | 16 | 8 |
+| Druid (德魯伊) | Shaman (薩滿) | 14 | 8 |
 
-## 1.0 新增（中立事实介绍，PENDING_GGPK）
 
-1.0 共 10 个职业、26 个升华。新增的 2 个职业与 4 个升华如下，全部职业同等对待，不预设玩家选哪个：
+## 1.0 additions pending game data
 
-| 职业 | 升华 | 已知方向（公开资料） | 状态 |
+The 1.0 overview reported ten classes and 26 ascendancies. The four additions
+below were identified from public information, but full values were not
+verified in the snapshot. Do not combine the two version totals to infer a
+complete 1.0 roster.
+
+| Class | Ascendancy | Public themes | Status |
 |---|---|---|---|
-| 暗影 Shadow | 刺客 Assassin | 匕首 / 陷阱 / 潛行 | PENDING_GGPK |
-| 暗影 Shadow | 潛行者 Infiltrator | 匕首 / 陷阱 / 潛行 | PENDING_GGPK |
-| 決鬥者 Duelist | 騎士 Knight | 劍 / 姿態 / 侍從 / 戰旗 | PENDING_GGPK |
-| 決鬥者 Duelist | 武器大師 Master-at-Arms | 劍 / 姿態 / 侍從 / 戰旗 | PENDING_GGPK |
+| Shadow (暗影) | Assassin (刺客) | Daggers, traps, stealth | PENDING_GGPK |
+| Shadow (暗影) | Infiltrator (潛行者) | Daggers, traps, stealth | PENDING_GGPK |
+| Duelist (決鬥者) | Knight (騎士) | Swords, stances, companions, banners | PENDING_GGPK |
+| Duelist (決鬥者) | Master-at-Arms (武器大師) | Swords, stances, companions, banners | PENDING_GGPK |
 
-以上 4 个升华的完整数值待 1.0 客户端预下载（2026-12-11）后从 GGPK 补，当前不得写入正式点法。
+## Comparison criteria
 
-## 选用建议（通用维度，不代选）
-
-- 先定主技能，再看哪个升华的重要天赋与主技能机制联动。
-- 预算分三档验算：白装基准、开荒装、毕业装；三档都离群才算强。
-- 升华试炼：第一次升华在 Act 2 Trial of the Sekhemas（28 级 Barya），第二次在 Act 3 Trial of Chaos（Inscribed Ultimatum）。
+- Choose the main skill first, then compare ascendancy notables against its mechanics.
+- Compare a white-gear baseline, league-start gear, and endgame gear rather than assuming one gear tier generalizes.
+- The 0.5.5 route points to Trial of the Sekhemas in Act 2 (level 28 Barya) and Trial of Chaos in Act 3 (Inscribed Ultimatum) for the first two trials.

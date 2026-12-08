@@ -1,161 +1,175 @@
-# 武圣 10D 毕业（灰燼仲裁者）前 10 预筛 — 算法先行，PoB 后验
+# Martial Artist: historical 10 Divine prescreen
 
-- 核实日期：2026-12-08
-- 数据版本：0.5.5.10（RePoE / 官方 CDN 直解）
-- 状态：**0.5.5 数据预筛，不是 1.0 结论**。1.0 天赋树大改、技能数值大改，0.5.5 的第一名到 1.0 可能直接垫底
-- 适用对象：武圣（Warrior 升华 Martial Artist 路线）玩家，按毕业（90+ 级、T15 / 灰燼仲裁者）算
-- 来源：RePoE `skills.json`（damage_multiplier，与官方 `GrantedEffectStatSetsPerLevel` 的 `BaseMultiplier` 交叉核对 Flicker / Falling / Glacial 三项）；PoB 实测见 `poe2-pob-verify` skill
+The 0.5.5.10 snapshot was checked on 2026-12-08 using the RePoE and official
+CDN extracts. Flicker Strike, Falling Thunder, and Glacial Cascade
+`damage_multiplier` values were cross-checked with `BaseMultiplier`.
+This is an endgame (level 90+, T15 or Arbiter of Ash) Martial Artist
+example, not a live 1.0 ranking. The observed high-end PoB2 damage is
+not the damage of a 10 Divine loadout.
 
-## 示例约束（玩家自选参数模板，本文件只作一例）
+## Contents
 
-1. 不带法血 Mageblood
-2. 贵辅助宝石可以用，额外成本 +10D（即装备 10D + 辅助宝石另加最多 10D，总上限 20D）
-3. 血脉宝石不加（例外：艾利絲鐘琴在第 5 条里明确可用，按清单算，不再另加其他血脉宝石）
-4. 按毕业算，目标 BOSS = 灰燼仲裁者（Arbiter of Ash，82 级常规 / 84 级 Uber；0.5.5 抗性：火抗保留、冷易伤，见 Metaroad 0.5.5 指南；wiki 旧表写三抗 75%，以 0.5.5 实测为准）
-5. 暗金都可用：Polcirkeln、艾利絲鐘琴、莫里奧·英維克圖斯、巧思
+- [Example constraints](#example-constraints)
+- [Raw damage multipliers](#raw-damage-multipliers)
+- [Prescreen order](#prescreen-order)
+- [Budget](#budget)
+- [Same-base PoB2 comparison](#same-base-pob2-comparison)
+- [Unmodeled effects](#unmodeled-effects)
+- [Open questions](#open-questions)
 
-**使用本模板时，玩家须先确认自己的约束**（是否用某暗金、是否接受贵辅助宝石、是否加血脉宝石、目标阶段是毕业还是异界初期），再挑前 10。不同约束下结论不同，不要直接照抄本文件的排名。
+## Example constraints
 
-## 官方表实测（RePoE skills.json，damage_multiplier，单位 %）
+1. No Mageblood.
+2. Up to 10 Divine for equipment plus up to 10 Divine extra for premium
+   supports. The maximum of the example is 20 Divine.
+3. No added Lineage gems except the explicitly allowed anchor 艾利絲鐘琴.
+4. Target the Arbiter of Ash (level 82 normal, 84 Uber). The referenced
+   0.5.5 guide reported fire resistance and cold vulnerability. An
+   older wiki table lists three 75% resistances, so don't mix the versions.
+5. Permitted anchors are Polcirkeln, 艾利絲鐘琴, 莫里奧·英維克圖斯, and 巧思.
+   These exact localized names are retained for item and gem lookup.
 
-| 技能 | L20 | L26 | L30 | L30/L20 | 攻速倍率 | 备注 |
+Confirm the player's real budget, unique anchors, support costs, Lineage
+rules, and target stage before applying the example.
+
+## Raw damage multipliers
+
+All damage multipliers are percentages. `—` means the value was not
+recorded. Newer 0.5 skills with no ActiveSkills granted effect entry,
+such as Whirling Assault, used the corresponding RePoE skill row.
+
+| Skill | L20 | L26 | L30 | L30/L20 | Attack speed | Notes |
 |---|---:|---:|---:|---:|---:|---|
-| 閃現打擊 Flicker Strike | 327 | 511 | 688 | 2.10 | -50% | 每能量球多 2 次瞬移，瞬移期间 +285% more 攻速 |
-| 霹靂閃 Falling Thunder | 437 | 585 | 711 | 1.63 | -40% | 每能量球 3 发投射物，+50% more / 球，耗球再 +100% more |
-| 冰川崩裂 Glacial Cascade | 125（波）/ 374（终 spike） | 167 / 502 | 203 / 610 | 1.62 | -25% | 8 次 burst + 终 spike；耗冻对传奇 +425% more |
-| 旋風擊 Whirling Assault | 163 | 255 | 344 | 2.11 | -15% | 多段旋转，先驱链引擎 |
-| 暴風雨 Tempest Flurry | 140 / 421（终击） | 188 / — | 229 / 686 | 1.64 | +40% | 三段连击，终击高 |
-| 冰擊 Ice Strike | 187 / 405（三击） | 251 / — | 305 / 660 | 1.63 | +40% | 三击，冷伤，Polcirkeln 碎裂 |
-| 殺掌 Killing Palm | 281 | 376 | 457 | 1.63 | -25% | 斩杀 / 充能工具，不是主输出 |
-| 聚風暴 Gathering Storm | 435 / 1014（完美） | 640 / — | 828 / 1933 | 1.90 | 0% | 完美时机数值最高，但蓄力形态毕业排除 |
-| 碎骨 Boneshatter | 312 / 724（冲击波） | 418 / — | 508 / 1381 | 1.63 | -40% | 冲击波高，但要破甲 / 晕眩前置 |
-| 油彈幕 Oil Barrage | 281 | 376 | 457 | 1.63 | +200% | 引导，360° 清图，单体对灰燼仲裁者弱 |
+| Flicker Strike | 327 | 511 | 688 | 2.10 | −50% | Two additional teleports per Power Charge; +285% more attack speed during teleport |
+| Falling Thunder | 437 | 585 | 711 | 1.63 | −40% | Three projectiles per charge, +50% more per charge, and another +100% more when charges are consumed |
+| Glacial Cascade | 125 wave / 374 final spike | 167 / 502 | 203 / 610 | 1.62 | −25% | Eight bursts and a final spike; +425% more when consuming Freeze on a unique |
+| Whirling Assault | 163 | 255 | 344 | 2.11 | −15% | Multihit rotation and Herald chain engine |
+| Tempest Flurry | 140 / 421 finisher | 188 / — | 229 / 686 | 1.64 | +40% | Three-hit sequence with a strong finisher |
+| Ice Strike | 187 / 405 third hit | 251 / — | 305 / 660 | 1.63 | +40% | Three hits; cold damage and Polcirkeln shatters |
+| Killing Palm | 281 | 376 | 457 | 1.63 | −25% | Culling and charge tool, not the main damage skill |
+| Gathering Storm | 435 / 1,014 perfect | 640 / — | 828 / 1,933 | 1.90 | 0% | High perfect-timing damage; charge shape excluded for endgame |
+| Boneshatter | 312 / 724 shockwave | 418 / — | 508 / 1,381 | 1.63 | −40% | Strong shockwave requires armour break or stun setup |
+| Oil Barrage | 281 | 376 | 457 | 1.63 | +200% | Channeled 360° clear, weak Arbiter single target |
 
-注：Whirling Assault 等 0.5 新技能在 `ActiveSkills.dat` 里 GrantedEffect 为空，上面数值走的是 RePoE `skills.json`（`WhirlingAssaultPlayer` 等），与官方表同源。
+## Prescreen order
 
-## 前 10（按预筛排名，≤10 种）
+1. **Glacial Cascade**, anchored by Polcirkeln. Chilled enemies can
+   shatter as if Frozen, but the final spike's +425% more bonus requires
+   Freeze on a unique. The example targets 80–100% cold conversion.
+   Eight bursts and a final spike work for clear and bosses. Historical
+   ring cost was below 1 Divine. Prioritize +2 melee gloves and a
+   high-physical quarterstaff with the remaining funds.
+   Sample supports: 元素軍械 II, 重擊, 近戰 II, 集中區域, 盲點.
+2. **Flicker Strike**, anchored by 艾利絲鐘琴 and Polcirkeln. The
+   first can grant Power Charges on Combo consumption. The second
+   supports a Herald chain. The gem multiplier grew from 511% at L26 to
+   688% at L30, with +285% more attack speed during teleport.
+   Sample supports: 近戰 II, 盲點, 連打帶跑, 範圍集中, 永續充能,
+   plus 登峰造極 II if the separate support budget permits.
+3. **Falling Thunder**, anchored by 艾利絲鐘琴 for charge generation.
+   Its charge-consuming burst has a cone hit and projectile payoff.
+   Use it for boss burst and clear. Sample supports: 新星投射物 I,
+   登峰造極 II, 盲點, 彈射 II, 戰爭鐵拳 II.
+4. **Whirling Assault**, anchored by Polcirkeln, Heralds, and a stun rune.
+   Fast multihits build Combo and clear; combine it with Flicker Strike
+   or Falling Thunder rather than claiming its solo boss DPS represents
+   the complete setup. Sample supports: 登峰造極 II, 盲點,
+   範圍擴大 II, 狂怒 III, 先祖召喚 II.
+5. **Ice Strike + Shattering Palm**, anchored by Polcirkeln. Shattering Palm
+   supplies utility and shattering. Cold damage is relevant to the
+   target's reported vulnerability. Sample supports: 元素軍械 II,
+   近戰 II, 先祖召喚 II, 狂怒 III.
+6. **Tempest Flurry**, considered for a Hollow Palm or comparable unarmed
+   route. Its three-hit rhythm helps clearing; otherwise rank it lower.
+7. **Boneshatter** for its shockwave. Check mace requirements and the
+   armour-break/heavy-stun setup before considering it on a staff or
+   Hollow Palm base. Treat it as a candidate, not the main recommendation.
+8. **Gathering Storm**, a control for campaign and early maps. The perfect
+   charge shape is not used for endgame main damage verification.
+9. **Oil Barrage**, a clearing option with slow and exposure. Standing
+   still to channel and low single-target damage make it a poor main skill
+   for the target.
+10. **Tempest Bell**, a finisher to combine with Whirling Assault or
+    Flicker Strike, not a standalone build. The slam was 408% at L20
+    and 860% at L30.
 
-### 1. 冰川崩裂 Glacial Cascade — Polcirkeln 锚
-- 锚：Polcirkeln（受冻敌人可如冰冻般碎裂）→ 终 spike 耗冻对传奇 +425% more；灰燼仲裁者冷易伤，冷转 80–100%。
-- 辅助（按 more 排序插）：元素軍械 II、重擊、近戰 II、集中區域、盲點。
-- 形态：可边走边打，8 burst + 终 spike，刷图和 BOSS 同一套，毕业可用。
-- 预算锚：Polcirkeln <1D 级，余钱给 +2 近战手套 / 高物伤法杖。
+## Budget
 
-### 2. 閃現打擊 Flicker Strike — 艾利絲鐘琴 + Polcirkeln 锚
-- 锚：艾利絲鐘琴（耗连击有概率得能量球）+ Polcirkeln（先驱链）。
-- 数值：L26 511%、L30 688%，斜率 2.10，全表最陡之一；瞬移期间 +285% more 攻速。
-- 辅助：近戰 II、盲點、連打帶跑、範圍集中、永續充能；贵辅助可加登峰造極 II（在 +10D 辅助预算内）。
+The following 0.5.5 late-league prices were volatile. Do not use them
+for 1.0 Day 1. Keep self-crafted gear separate from market purchases.
 
-### 3. 霹靂閃 Falling Thunder — 艾利絲鐘琴锚
-- 锚：艾利絲鐘琴供能，霹靂閃耗球爆发。
-- 数值：L20 437%（全表主技能里最高的基础倍率之一），L26 585%；每球 3 发投射物，+50% more / 球，耗球再 +100% more。
-- 辅助：新星投射物 I、登峰造極 II、盲點、彈射 II、戰爭鐵拳 II。
-- 形态：锥形 slam，清图 360°，BOSS 爆发，毕业可用。
+- Purchased anchors were estimated at 3–5 Divine: Polcirkeln below 1;
+  艾利絲鐘琴 about 2–3; 莫里奧·英維克圖斯 1–4 for a basic roll and
+  above 500 for a high roll to avoid; 巧思 roughly 1.
+- The main damage lever was a high physical quarterstaff with flat
+  elemental damage, attack speed, and melee levels. Buy for the estimated
+  3–4 Divine only if a suitable self-craft is not available.
+- If bought, +2 melee gloves, resistance, and Spirit items were around
+  2–3 Divine. Reserve the separate 10 Divine support budget for the
+  main skill rather than dividing it equally.
 
-### 4. 旋風擊 Whirling Assault — 先驱链锚
-- 锚：Polcirkeln + 先驱冰 / 先驱雷 + 震荡符文（重晕触发先驱链）。
-- 数值：L26 255%，斜率 2.11；多段命中，攒连击最快。
-- 辅助：登峰造極 II、盲點、範圍擴大 II、狂怒 III、先祖召喚 II。
-- 角色：清图主力 + 攒球工具，BOSS 切闪现 / 霹雳闪收尾。单独算它 BOSS DPS 会低估，要和 2 / 3 组合算。
+## Same-base PoB2 comparison
 
-### 5. 冰擊 Ice Strike + 碎掌 Shattering Palm
-- 数值：冰擊 L20 187%，三击 405%，+40% 攻速；碎掌是充能 / 碎裂工具。
-- 锚：Polcirkeln。冷伤路线，对灰燼仲裁者冷易伤友好。
-- 辅助：元素軍械 II、近戰 II、先祖召喚 II、狂怒 III。
+Date: 2026-12-08. The archived run used the same level 97 character, gear,
+passives, and configuration, changing only the main skill group and
+Mageblood presence. The enemy was set to level 82 and 50% elemental
+resistances. The export `PuQHb4ueECoS.txt` was a local artifact, not bundled.
+The run used `pob2 load @filename`, `summary`, and `diagnose`.
 
-### 6. 暴風雨 Tempest Flurry — 空掌路线
-- 数值：L20 140%，终击 421%，+40% 攻速；L30 终击 686%。
-- 锚：空掌（Hollow Palm）+ facebreaker 类路线时才成立，否则排后。
-- 形态：三段连击，节奏好，刷图顺。
+| Skill | With Mageblood | Without Mageblood | Raw tooltip with Mageblood | Estimated normal Arbiter without Mageblood |
+|---|---:|---:|---:|---|
+| Flicker Strike | 869,595 | 594,541 | 3,083,201 (3.55×) | About 8.4 s |
+| Ice Strike | 275,954 | 192,343 | 1,067,647 (3.87×) | About 26 s |
+| Tempest Flurry | 171,647 | 119,272 | 662,431 (3.86×) | About 42 s |
+| Falling Thunder | 121,522 | 84,532 | 459,211 (3.78×) | About 59 s |
+| Glacial Cascade | 92,913 | 64,926 | 375,935 (4.05×) | About 77 s |
+| Whirling Assault | 46,217 | 32,167 | 136,961 (2.96×) | About 155 s |
 
-### 7. 碎骨 Boneshatter — 冲击波锚（待确认武器）
-- 数值：本体 312%，冲击波 724% L20 / 1381% L30，全表冲击波最高之一。
-- 风险：要破甲 / 重晕前置，且是锤系技能，武圣用法杖路线要确认武器 / 空掌是否兼容。**列为候选，不作主推，PoB 验证时先查武器限制。**
+Both Mageblood columns are `PinnacleSustained` Combined DPS. The last
+column divides an Unverified single-source 5M HP estimate by DPS. It
+excludes movement and invulnerability, so actual time may be 2–4× higher.
+None of the six results suggests a roughly one-second kill.
 
-### 8. 聚風暴 Gathering Storm — 对照项（毕业排除）
-- 数值：完美 1014% L20 / 1933% L30，全表最高。
-- 排除理由：蓄力完美时机形态不适合刷子游戏，毕业不用。只留作剧情 / 异界初期对照，不进 PoB 主验证。
+Removing Mageblood lowered DPS by 30.1–30.5% and critical chance by
+12.6 percentage points. EHP fell from 40,668 to 32,745 (−19.5%). With
+Mageblood the base had 1,420 life, 3,386 ES, 75% elemental resistances,
+66% evasion, and 58% deflection. This comparison rank-orders damage,
+not survival. The community high-tier heuristic used 5,000+ life or 10,000 ES.
 
-### 9. 油彈幕 Oil Barrage — 清图对照项
-- 数值：281%，+200% 攻速倍率（引导多发），360° 清图，减速 + 暴露。
-- 排除理由：单体对灰燼仲裁者弱，引导站桩，毕业主输出不选。可作清图副技能。
+The same-base order does not replace the prescreen order. Flicker Strike
+was closest to 1M sustained DPS, and Ice Strike ranked second once its
+405% third hit was counted. Boneshatter requires a one- or two-handed
+mace and could not run on the Sinister Quarterstaff base. Gathering
+Storm, Oil Barrage, and Tempest Bell were not tested as standalone main
+skills, as planned.
 
-### 10. 風暴鈴 Tempest Bell — 终结器（不单独成流派）
-- 数值：Slam 408% L20 / 860% L30。
-- 角色：不是独立主技能，是旋風擊 / 閃現打擊触发后的终结器，和 2 / 4 组合算。单独排第 10 是为了 PoB 验证时不要漏算它的那一下。
+## Unmodeled effects
 
-## 预算拆分（示例约束：10D 装备 + 10D 辅助，上限 20D，不带法血、不加血脉）
+- Glacial Cascade: `[PoB2 not simulated]` for the +425% final spike
+  against a Frozen unique. The condition was unmet, so do not multiply it in.
+- Falling Thunder: `[PoB2 not simulated]` for the full charge-based
+  projectile effect. The cone hit is present; potential understatement
+  does not justify multiplying in a guessed value.
+- Whirling Assault's role is clearing and building Combo, not the isolated
+  single-target skill value.
+- All six used identical settings for unsupported Martial Arts nodes
+  (武術專精 and 武術大師), including the −0.2 s to ES recharge delay
+  on Combo use and Combo generation. Twenty-two other moderate-impact
+  effects were not in the displayed numbers. A +1 gem level produced
+  mana exhaustion in all six setups.
 
-**两点修正（2026-12-08 核实）：**
+The common base used a fractured high-physical quarterstaff, +1 melee
+Fists of Stone gloves, Megalomaniac, Controlled Metamorphosis, and a
+Time-Lost Sapphire. Removing Mageblood did not reduce it to a 10 Divine
+setup. Do not quote 594,541 or 192,343 as 10 Divine damage.
 
-1. **很多装备都能自己做，价格没有算在里面。** 自做装备不按市价计入 10D 预算，只计买不到的那部分（暗金锚 + 贵辅助 + 实在做不出来的底子）。下面“约 X D”的拆分只适用于**买**的那部分，自做件要单独列清单，不要混进市价。
-2. **旧赛季价格现在很高、都是虚高，不能作为第一天的价格标准。** 下面所有市价都是 0.5.5 末期快照，只作 0.5.5 验证参考，1.0 第一天要重算，不要拿它们去估 1.0 开服第一天。
+## Open questions
 
-- 暗金锚（买的部分，约 3–5D，波动大）：Polcirkeln（<1D）、艾利絲鐘琴（约 2–3D）、莫里奧·英維克圖斯（基础版 1–4D；高 roll >500D 不要买）、巧思（约 1D 级）。
-- 武器：高物伤 + 双元素附加 + 攻速 + 近战等级法杖，是最大 DPS 杠杆。**能自己做的按自做算，不计市价；买的话约 3–4D。**
-- 其余：+2 近战手套（石拳之道转化）、抗性 / 精魂装，**能自己做的按自做算**，买的话约 2–3D。
-- 辅助宝石 +10D：登峰造極 II、永續充能等贵辅助优先给主技能（2 / 3 号），不要平均分。
+- 1.0 skill stats, rankings, and new-league prices require a fresh pass.
+- Peak boss Freeze uptime and Falling Thunder's full projectile payoff
+  were not verified.
+- Boneshatter needs separate verification on an eligible base.
+- A real 10 Divine DPS measurement needs a separate gear set and run.
 
-## PoB 验证状态（2026-12-08，方法：同底子换主技能）
-
-- 底子：Lv97 武圣，文件 `tools/pob2/PuQHb4ueECoS.txt`，XML 已解出。做法：同一套装备 / 天赋 / 配置，只换主技能组，逐个 `pob2 load @文件` + `summary` + `diagnose`。
-- 底子配置：敌人 82 级（灰燼仲裁者等级）、三抗 50%，即这是**对 BOSS 的 DPS**，不是打小怪的数。
-
-### 同底子实测结果（Lv97，全部去水后 PinnacleSustained，EHP / 抗性六组完全相同）
-
-| # | 主技能 | 带法血 Combined | 不带法血 Combined | 原始面板（带法血） | 不带法血打灰燼仲裁者理论时间* |
-|---|---|---:|---:|---|---|
-| 2 | 閃現打擊 Flicker Strike | 869,595 | 594,541 | 3,083,201（3.55x） | 约 8.4 秒 |
-| 5 | 冰擊 Ice Strike | 275,954 | 192,343 | 1,067,647（3.87x） | 约 26 秒 |
-| 6 | 暴風雨 Tempest Flurry | 171,647 | 119,272 | 662,431（3.86x） | 约 42 秒 |
-| 3 | 霹靂閃 Falling Thunder | 121,522 | 84,532 | 459,211（3.78x） | 约 59 秒 |
-| 1 | 冰川崩裂 Glacial Cascade | 92,913 | 64,926 | 375,935（4.05x） | 约 77 秒 |
-| 4 | 旋風擊 Whirling Assault | 46,217 | 32,167 | 136,961（2.96x） | 约 155 秒 |
-
-\* 灰燼仲裁者血量约 5M（常规，Switchblade 单源，见《各阶段 DPS 门槛》）；理论时间 = 5,000,000 ÷ 不带法血 DPS，站桩、无转阶段无敌、不躲机制。实战要 ×2–4 倍。**六种里没有任何一种达到“秒杀”（泛指 1 秒级）。**
-
-- 不带法血的影响：DPS -30.1%～-30.5%，暴击率 -12.6 个百分点，EHP 40,668 → 32,745（-19.5%）。
-- 生存（六组相同，带法血版）：生命 1,420，ES 3,386，EHP 40,668，三抗 75%，闪避 66%，偏转 58%。**按 10D 毕业算生存是不够的（巅峰门槛要生命 5,000+ 或 ES 10,000），本次只比 DPS，不比生存。**
-
-### 结论：PoB 同底子排名 ≠ 预筛排名，原因已定位
-
-- PoB 同底子排名：閃現打擊 > 冰擊 > 暴風雨 > 霹靂閃 > 冰川崩裂 > 旋風擊。
-- 预筛排名是冰川 #1、闪现 #2、霹雳 #3。**两者不一致，但预筛排名不改**，因为差距来自 pob2 未计入的两个条件 payoff，不是预筛算错数：
-  1. **冰川崩裂**的 425% more（终 spike 耗冻对传奇）要求 BOSS 被冻结。巅峰 BOSS 冻抗高，实战很难稳定触发，pob2 的 92,913 没算这一项。[PoB2未模拟/条件未满足]，不给它乘倍率。
-  2. **霹靂閃**的投射物 payoff（每能量球 3 发，+50% more / 球）是独立 stat set，pob2 主技能 DPS 只计了近战锥形那一下，投射物爆发没完全反映在 121,522 里。[PoB2未模拟/可能低估]，同样不给它乘倍率。
-  3. **旋風擊** 46,217 是单体主技能数，它真正的价值是先驱链清图 + 攒连击，预筛文件里本来就写了“单独算 BOSS DPS 会低估”，本次实测证实了这句。
-- 按 pob2 主技能 DPS，**只有閃現打擊接近 1M 巅峰门槛**（不带法血 594,541，带法血 869,595）。其他五种在这个底子上离 1M 都还远。
-- 冰擊 275,954 / 192,343 是本次的意外：预筛只排第 5，PoB 同底子排第 2（第三击 405% 被完整计入）。如果只看 pob2 主技能 DPS，冰擊是闪现之外的第二选择。
-
-### 7 号碎骨：未验出（武器不兼容，已证实）
-
-- pob2 引擎数据：Boneshatter 的 `weaponTypes` 只有 One Hand Mace / Two Hand Mace。
-- 本次底子是法杖（Sinister Quarterstaff），碎骨装不上。想验它要另起一套锤 / 空掌底子，不在本轮同底子比较内。**7 号不进入本次排名。**
-
-### 8 / 9 / 10 号：未验出（按设计不单独验）
-
-- 8 号聚風暴：毕业排除（蓄力形态），只作剧情 / 初期对照，不进 PoB 主验证。
-- 9 号油彈幕：清图对照项，单体弱，不作主输出验。
-- 10 号風暴鈴：终结器，不是独立主技能，不单独成数。
-
-### 红字闸门（六组完全相同，锁死不动）
-
-- 核心 3 条：武術專精（耗连击 -0.2 秒 ES 回充延迟）、武術專精（得连击时多得 1 连击）、武術大師（所有攻击命中得连击），pob2 未模拟，面板可能偏低。
-- 其余 22 条中度影响（符文經脈、石拳之道、咒符 / 药剂等）同样未计入面板。
-- 六组主技能都在 +1 宝石等级时触 mana OOM 红线（max sustainable delta +0），升宝石等级前要先解决回蓝。
-
-### 最重要的诚实说明：上面这些数还不是“10D DPS”
-
-- 这个底子**不是 10D 装备**：武器是 fractured 高物伤法杖，手套是 +1 近战 Fists of Stone，另有 Megalomaniac、Controlled Metamorphosis、Time-Lost Sapphire——全是高价货。
-- 所以上面“不带法血”那一列是**同高配底子、去掉法血后的上限参考**，不是 10D 造价下的 DPS。真正的 10D 绝对数要另起一套 10D 装备再跑，那是下一步。
-- 在 10D 绝对数出来之前，**不要把 594,541 / 192,343 这些数说成“10D 武圣 DPS”**。
-
-## 未核实清单
-
-| # | 事项 | 状态 |
-|---|---|---|
-| 1 | 1.0 武圣技能数值与排名 | 待 2026-12-11 预下载后重算 |
-| 2 | 1.0 第一天暗金与辅助宝石价格 | 待开服重算，0.5.5 末期价是虚高 |
-| 3 | 冰川崩裂 425% more 在巅峰 BOSS 战的实际触发率 | 条件未满足，[PoB2未模拟] |
-| 4 | 霹靂閃投射物 payoff 的完整计入方式 | [PoB2未模拟/可能低估] |
-| 5 | 碎骨在锤 / 空掌底子上的实测 | 待另起底子验证 |
+See the [formula and community benchmarks](dps-formula-and-pruning.md) and the
+[Arbiter snapshot source](https://metaroad.gg/poe2/bosses/poe2-arbiter-of-ash).

@@ -1,0 +1,2 @@
+# YAML parsing for the repository validator only.
+PyYAML>=6.0.3,<7

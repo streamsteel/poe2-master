@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""生成 .build 放置清单并校验 PoB 码长度。
+"""Generate a Build Planner placement checklist and check PoB export code length.
 
-用法：
-    python3 scripts/build_template.py --class Shadow --ascendancy Assassin --skill "以太之刃"
+Run from the skill directory:
+    python3 scripts/build_template.py --class Shadow --ascendancy Assassin --skill "Ethereal Knives"
     python3 scripts/build_template.py --check-pob-code "$(cat pob-code.txt)"
     python3 scripts/build_template.py --list-ascendancies
-    python3 scripts/build_template.py --help
 
-依赖：仅 Python 标准库。
-规则：
-  - 玩家自选职业 / 升华 / 主技能，脚本不代选、不做推荐。
-  - 0.5.5 的 23 个升华已核实；1.0 新增 4 个升华标 PENDING_GGPK。
-  - PoB 码长度 > 4096 禁贴聊天，改用文件或 pobb.in 链接分享。
-  - 0.5 的 .build 文件在 1.0 很可能失效，开服后等作者更新再下。
-退出码：0 成功；1 参数错误或未知职业/升华；2 PoB 码超长（仍输出 JSON 供调用方处理）。
+Requires the Python standard library only. The player chooses the class,
+ascendancy, and main skill. The 0.5.5 snapshot has 23 verified ascendancies;
+four 1.0 additions are PENDING_GGPK. Do not paste more than 4,096 characters
+in chat or assume that a 0.5 .build file still imports in 1.0.
+
+Returns 0 on success, 1 for load or class/ascendancy errors, and 2 for
+invalid CLI usage or an oversized PoB code (which still produces JSON).
 """
 
 import argparse
@@ -35,15 +34,15 @@ def load_template():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="生成 POE2 .build 放置清单，校验 PoB 码长度（>4096 禁贴聊天）。"
+        description="Generate a POE2 .build placement checklist and check PoB export code length."
     )
-    parser.add_argument("--class", dest="cls", help="职业名，如 Shadow / Warrior")
-    parser.add_argument("--ascendancy", help="升华名，如 Assassin / Titan")
-    parser.add_argument("--skill", help="主技能名（繁體中文），如 以太之刃")
-    parser.add_argument("--pob-code", help="要校验长度的 PoB 导出码")
-    parser.add_argument("--check-pob-code", help="只校验 PoB 码长度，不生成清单")
+    parser.add_argument("--class", dest="cls", help="Class name, such as Shadow or Warrior")
+    parser.add_argument("--ascendancy", help="Ascendancy name, such as Assassin or Titan")
+    parser.add_argument("--skill", help="Main skill name as shown in the player’s client")
+    parser.add_argument("--pob-code", help="PoB export code to check alongside the checklist")
+    parser.add_argument("--check-pob-code", help="Check PoB code length without generating a checklist")
     parser.add_argument("--list-ascendancies", action="store_true",
-                        help="列出全部已核实升华与 1.0 待补升华")
+                        help="List verified ascendancies and the pending 1.0 additions")
     args = parser.parse_args(argv)
 
     try:

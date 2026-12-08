@@ -1,1 +1,773 @@
-{"acts":[{"act":1,"area":"Clearfell / Ogham","final_boss":"Count Geonor","level_range":[1,15],"name_zh":"第一章","zones":[{"action":"拿武器，杀 The Bloated Miller 进城","id":"G1_1","level":1,"name":"The Riverbank","name_zh":"河岸","verdict":"必做"},{"action":"杀 Beira of the Rotten Pack；路边 Mysterious Campsite 有 1 级未鉴定技能宝石","id":"G1_2","level":2,"name":"Clearfell","name_zh":"皆伐","reward":"+10% 冰抗","verdict":"必做"},{"action":"杀 The Devourer","id":"G1_3","level":3,"name":"Mud Burrow","name_zh":"泥沼陋居","reward":"未鉴定技能宝石","verdict":"可跳"},{"action":"找 Una；拿 Grim Tangle / Red Vale 传送点","id":"G1_4","level":4,"name":"The Grelwood","name_zh":"葛瑞爾林","reward":"未鉴定技能宝石、生命/魔力药剂","verdict":"必做（过路）"},{"action":"拿 3 个 Obelisks of Rust，杀 The Rust King，带 Runed Spikes 回 Grelwood 开 3 个 Runic Seals","id":"G1_5","level":5,"name":"The Red Vale","name_zh":"赤谷","reward":"未鉴定技能宝石（3 级）","verdict":"必做"},{"action":"杀 Ervig, the Rotten Druid","id":"G1_6","level":6,"name":"The Grim Tangle","name_zh":"纏縛陰林","reward":"未鉴定辅助宝石","verdict":"顺路做"},{"action":"杀 Mausoleum 的 Draven + Tomb of the Consort 的 Asinia，拿 2 块 Memorial Key，开 Memorial Gate 杀 Lachlann","id":"G1_7","level":7,"name":"Cemetery of the Eternals","name_zh":"不朽帝國之墓","reward":"未鉴定技能宝石（3 级）、辅助宝石","verdict":"必做"},{"action":"杀 The Crowbell，做小仪式","id":"G1_11","level":10,"name":"Hunting Grounds","name_zh":"獵場","reward":"+2 武器组天赋点（Book of Specialisation）","verdict":"必做"},{"action":"开 3 个小祭坛，杀 The King in the Mists","id":"G1_12","level":11,"name":"Freythorn","name_zh":"弗雷索恩","reward":"+30 精魂、未鉴定精魂宝石（4 级）","verdict":"必做"},{"action":"开 Una's Lute Box，把鲁特琴带回城给 Una","id":"G1_13_1","level":12,"name":"Ogham Farmlands","name_zh":"奧格姆農地","reward":"+2 武器组天赋点","verdict":"必做（速通可跳，毕业必补）"},{"action":"找 Renly's Smithing Tools（解锁分解台），杀 The Executioner，救 Leitis","id":"G1_13_2","level":13,"name":"Ogham Village","name_zh":"奧格姆村","reward":"分解台、Artificer's Orb、Blank Rune","verdict":"必做"},{"action":"Gallows 支线","id":"G1_14","level":14,"name":"The Manor Ramparts","name_zh":"宅第壁壘","reward":"未鉴定辅助宝石","verdict":"可跳"},{"action":"杀 Candlemass（一层），再杀 Count Geonor","id":"G1_15","level":15,"name":"Ogham Manor","name_zh":"奧格姆宅第","reward":"+20 最大生命（Candlemass）","verdict":"必做"}]},{"act":2,"area":"Vastiri 沙漠","final_boss":"Jamanra, the Abomination","level_range":[16,31],"name_zh":"第二章","structure_note":"Halani Gates 之后分三条线（Bone Pits / Keth / Valley of the Titans），三条都要走，顺序可换；先做 Bone Pits 会抬高 Keth 的等级。","zones":[{"action":"杀 Rathbreaker，见 Zarka","id":"G2_1","level":16,"name":"Vastiri Outskirts","name_zh":"瓦斯提里郊區","reward":"未鉴定技能宝石","verdict":"必做"},{"action":"沿铁轨走，检查点旁 Faridun War Cache 值得绕","id":"G2_10_1","level":17,"name":"Mawdun Quarry","name_zh":"莫頓挖石場","reward":"未鉴定技能宝石、Artificer's Orb","verdict":"必做"},{"action":"杀 Rudja，救 Risu","id":"G2_10_2","level":18,"name":"Mawdun Mine","name_zh":"莫頓礦坑","reward":"未鉴定技能宝石","verdict":"必做"},{"action":"杀 Balbala, the Traitor（Djinn Barya，Sekhemas 试炼钥匙）","id":"G2_2","level":19,"name":"Traitor's Passage","name_zh":"叛徒之路","reward":"Djinn Barya、未鉴定技能宝石","verdict":"必做（要升华就必做）"},{"action":"召唤 Asala 开门，第一次打 Jamanra（他会跑）","id":"G2_3","level":20,"name":"The Halani Gates","name_zh":"哈拉妮關口","reward":"试炼传送点","verdict":"必做"},{"action":"刷土狼掉 Sun Clan Relic","id":"G2_5_1","level":21,"name":"Mastodon Badlands","name_zh":"乳齒象惡地","reward":"Sun Clan Relic","verdict":"必做"},{"action":"杀 Iktab + Ekbab","id":"G2_5_2","level":22,"name":"The Bone Pits","name_zh":"骨坑","reward":"未鉴定辅助宝石、Sun Clan Relic","verdict":"必做"},{"action":"刷蛇拿 Kabala Clan Relic，杀 Kabala","id":"G2_4_1","level":21,"name":"Keth","name_zh":"凱斯城","reward":"+2 武器组天赋点（Kabala）、未鉴定精魂宝石、抗性戒指","verdict":"必做"},{"action":"Golden Tomb 值得停","id":"G2_4_2","level":22,"name":"The Lost City","name_zh":"失落之城","reward":"未鉴定精魂宝石","verdict":"必做（过路）"},{"action":"杀 Azarian，点亮 Goddess Essence of Water；祭品值得停","id":"G2_4_3","level":23,"name":"Buried Shrines","name_zh":"掩埋神殿","reward":"未鉴定精魂宝石","verdict":"必做"},{"action":"找 3 个 Ancient Seals + Relic Altar，放两个氏族圣物","id":"G2_6","level":21,"name":"Valley of the Titans","name_zh":"泰坦之谷","reward":"+1 护符槽（+30% 护符充能获取 或 +30% 护符持续时间 二选一）","verdict":"必做"},{"action":"杀 Zalmarath, the Colossus","id":"G2_7","level":22,"name":"The Titan Grotto","name_zh":"泰坦石窟","reward":"未鉴定辅助宝石、金币","verdict":"顺路做"},{"action":"找 Fallen Dekhara，送信给 Shambrin；支线区秃鹫掉 28 级 Djinn Barya","id":"G2_8","level":28,"name":"Deshar","name_zh":"戴斯哈","reward":"+2 武器组天赋点、28 级 Djinn Barya","verdict":"必做"},{"action":"过路","id":"G2_9_1","level":29,"name":"Path of Mourning","name_zh":"悼念之路","reward":"未鉴定辅助宝石（瓮遭遇战）","verdict":"必做（过路）"},{"action":"点 Sisters of Garukhan 神龛，杀 Tor Gul（先满电抗，全章最难战之一）","id":"G2_9_2","level":30,"name":"The Spires of Deshar","name_zh":"戴斯哈尖塔","reward":"+10% 电抗","verdict":"必做"},{"action":"用 Deshar 的 28 级 Barya 通关试炼","id":"G2_13","level":22,"name":"Trial of the Sekhemas","name_zh":"絲克瑪試煉","reward":"第一次升华（2 点）","verdict":"必做"},{"action":"杀 Jamanra, the Abomination","id":"G2_12","level":31,"name":"Dreadnought","name_zh":"無畏隊","reward":"通关 Act 2","verdict":"必做"}]},{"act":3,"area":"Utzaal 丛林","final_boss":"Doryani, Royal Thaumaturge","level_range":[33,45],"name_zh":"第三章","structure_note":"6 个 Vaal Beacon 分散全章，每处清一波怪，6 个全清才开 Vaal Ruins 传送门。","zones":[{"action":"见 The Hooded One，去 Ziggurat Encampment","id":"G3_1","level":33,"name":"Sandswept Marsh","name_zh":"風沙沼澤","reward":"未鉴定技能宝石、Lesser Jeweller's Orb","verdict":"必做"},{"action":"杀 Mighty Silverfist，拿 Jungle Grave，清第一个 Vaal Beacon","id":"G3_3","level":34,"name":"Jungle Ruins","name_zh":"叢林遺跡","reward":"+2 武器组天赋点、稀有腰带","verdict":"必做"},{"action":"找 Orok Poison（Corpse Snake Venom）带回城给 Servi；第二个 Beacon","id":"G3_4","level":35,"name":"The Venom Crypts","name_zh":"劇毒墓穴","reward":"永久三选一：+25% 晕眩阈值 / +30% 元素异常阈值 / +25% 魔力回复速度","verdict":"必做"},{"action":"找 Alva，拿她旁边的传送点；第三个 Beacon","id":"G3_2_1","level":35,"name":"Infested Barrens","name_zh":"感染荒地","reward":"—","verdict":"必做"},{"action":"杀 Xyclucian, the Chimera，拿 Inscribed Ultimatum；拿 Temple of Chaos 传送点；第四个 Beacon","id":"G3_5","level":36,"name":"Chimeral Wetlands","name_zh":"龍蜥濕地","reward":"Inscribed Ultimatum","verdict":"必做"},{"action":"在 Temple of Chaos 用 Inscribed Ultimatum 通关试炼","id":"G3_10","level":38,"name":"Trial of Chaos","name_zh":"混沌試煉","reward":"第二次升华（2 点）","verdict":"必做"},{"action":"集 Small Soul Cores 开门；Blackjaw 的房间","id":"G3_6_1","level":37,"name":"Jiquani's Machinarium","name_zh":"吉卡尼的機械迷城","reward":"+10% 火抗（Blackjaw's Flame Core）","verdict":"必做"},{"action":"用 Medium Soul Cores 供能两台发电机，杀 Zicoatl；第五个 Beacon；Paquate's Mechanism 可腐化一件装备","id":"G3_6_2","level":38,"name":"Jiquani's Sanctum","name_zh":"吉卡尼的聖域","reward":"Large Soul Core","verdict":"必做"},{"action":"把 Large Soul Core 放到 Jungle Ruins 的祭坛抬升此图，踩压力板排水，清第六个 Beacon","id":"G3_2_2","level":39,"name":"The Matlan Waterways","name_zh":"瑪特蘭水道","reward":"开启 Vaal Ruins 传送门","verdict":"必做"},{"action":"从 Waterways 分支，杀 Ignagduk, the Bog Witch，把长矛带给 Servi","id":"G3_7","level":40,"name":"The Azak Bog","name_zh":"阿札克泥沼","reward":"+30 精魂、未鉴定精魂宝石（10 级）、护符","verdict":"必做"},{"action":"从城里进，拿 Molten Vault / Apex of Filth 传送点","id":"G3_8","level":40,"name":"The Drowned City","name_zh":"淹沒之城","reward":"—","verdict":"必做"},{"action":"杀 Mektul, the Forgemaster，把 Hammer of Kamasa 还给 Oswald","id":"G3_9","level":41,"name":"The Molten Vault","name_zh":"熔岩寶庫","reward":"Reforging Bench（重铸台）、Artificer's Orb","verdict":"必做"},{"action":"杀 Queen of Filth 拿神殿圣像","id":"G3_11","level":41,"name":"Apex of Filth","name_zh":"污垢頂峰","reward":"开神殿门的圣像","verdict":"必做"},{"action":"杀 Ketzuli, High Priest of the Sun","id":"G3_12","level":42,"name":"Temple of Kopec","name_zh":"科佩克神殿","reward":"—","verdict":"必做"},{"action":"沿路杀 Viper Napuatzi；Vaal Goliaths 掉 Sacrificial Heart","id":"G3_14","level":43,"name":"Utzaal","name_zh":"奧札爾","reward":"Sacrificial Heart","verdict":"必做"},{"action":"把 Sacrificial Heart 放到 Sacrificial Altar 上用匕首","id":"G3_16","level":44,"name":"Aggorat","name_zh":"阿戈拉","reward":"+2 武器组天赋点","verdict":"必做"},{"action":"杀 Doryani, Royal Thaumaturge","id":"G3_17","level":45,"name":"The Black Chambers","name_zh":"漆黑密室","reward":"通关 Act 3","verdict":"必做"}]},{"act":4,"area":"Kingsmarch 与 Karui 群岛","final_boss":"Tavakai, the Chieftain","level_range":[46,53],"name_zh":"第四章","structure_note":"非线性，岛屿顺序可换；速通共识先打好练的岛（金氏島先），有能力值/天赋点的先打；监獄先于海妖。","zones":[{"action":"找 Farrow 接 Runeseeker 任务；第一个岛后找 Ange 拿藏身处","id":"G4_town","level":53,"name":"Kingsmarch","name_zh":"金司馬區","reward":"藏身处","verdict":"必做"},{"action":"找 Petrified Pirate 拿第 1 张 Torn Map；Shark Pit 的 Great White One 掉 Shark Fin 给 Kaimana","id":"G4_3_1","level":46,"name":"Whakapanu Island","name_zh":"瓦卡帕努島","reward":"Torn Map、永久 Lesson 三选一（+30% 护甲/闪避/能量护盾其一，或三项小额加成）","verdict":"必做"},{"action":"杀 Diamora","id":"G4_3_2","level":47,"name":"Singing Caverns","name_zh":"吟謠洞窟","reward":"—","verdict":"必做"},{"action":"Corpse Nest 拿第 2 张 Torn Map；杀 Scourge of the Skies","id":"G4_7","level":46,"name":"Shrike Island","name_zh":"伯勞鳥之島","reward":"Torn Map","verdict":"必做"},{"action":"刷 Chapel Key，杀 Chapel 的 Forael，选 Justice 女神的药剂祝福","id":"G4_5_1","level":46,"name":"Abandoned Prison","name_zh":"廢棄監獄","reward":"药剂生命或魔力回复 +30%","verdict":"必做"},{"action":"杀 The Prisoner","id":"G4_5_2","level":47,"name":"Solitary Confinement","name_zh":"單獨禁閉室","reward":"—","verdict":"必做"},{"action":"Flayed Sailor 拿第 3 张 Torn Map","id":"G4_1_1","level":46,"name":"Isle of Kin","name_zh":"金氏島","reward":"Torn Map","verdict":"必做"},{"action":"杀 Beast Pen 的 Mimok、王座的 Krutog, Lord of Kin","id":"G4_1_2","level":47,"name":"Volcanic Warrens","name_zh":"火山迷窟","reward":"Torn Map、未鉴定辅助宝石、稀有戒指","verdict":"必做"},{"action":"救井边的 Matiki，通过火/自然/冰三试炼，在 Silent Hall 致敬","id":"G4_4_1","level":46,"name":"Eye of Hinekora","name_zh":"悉妮蔻拉之眼","reward":"+5% 最大魔力","verdict":"必做"},{"action":"通过三试炼选 Tattoos，杀 Yama the White","id":"G4_4_2","level":47,"name":"Halls of the Dead","name_zh":"亡者之殿","reward":"Tattoos（+5% 三抗 或 +5 力量/敏捷/智慧 二选一）、+2 武器组天赋点","verdict":"必做"},{"action":"找 Navali 和 Hinekora","id":"G4_4_3","level":51,"name":"Trial of the Ancestors","name_zh":"祖靈的試煉","reward":"+2 武器组天赋点","verdict":"必做"},{"action":"第 4 张 Torn Map","id":"G4_2_1","level":46,"name":"Kedge Bay","name_zh":"凱吉灣","reward":"Torn Map","verdict":"必做"},{"action":"杀 Captain Hartlin，帮 Freya Hartlin，毁图腾杀 Omniphobia，交给 Tujen","id":"G4_2_2","level":47,"name":"Journey's End","name_zh":"旅程之末","reward":"+2 武器组天赋点","verdict":"必做"},{"action":"把 4 张 Torn Map 交给 Makoru 出海，到 Deserted Post","id":"G4_13","level":53,"name":"Plunder's Point","name_zh":"掠奪者之角","reward":"解锁 Verisium Anvil（完成 Runeseeker 任务）","verdict":"必做（别跳过）"},{"action":"跟传教士走，破盾杀 Torvian，再杀 Precursor Forge 的 Benedictus；敲钟给通貨","id":"G4_8a","level":52,"name":"Arastas","name_zh":"阿拉塔斯","reward":"3 崇高石 或 3 王权石","verdict":"必做"},{"action":"进 Heart of the Tribe","id":"G4_11_1a","level":53,"name":"Ngakanu","name_zh":"尼加卡努","reward":"—","verdict":"必做"},{"action":"杀 Tavakai，再和他对话","id":"G4_11_2","level":53,"name":"Heart of the Tribe","name_zh":"部族之心","reward":"通关 Act 4","verdict":"必做"}]},{"act":5,"name_zh":"第五章","note":"1.0 新增，回 Oriath。区域名、等级、任务、BOSS 全部未核实，待 1.0 预下载后重抽 WorldAreas 数据再补，不编数据。","status":"PENDING_GGPK"},{"act":6,"name_zh":"第六章","note":"1.0 新增，回 Oriath，终结 Twilight Order 和 Beast。24+ 新区域、18 新独特 BOSS（GGG 1.0 FAQ 已核实存在，具体清单未核实）。待 1.0 预下载后重抽数据再补。注意：0.5 的間章（Interludes）结构在 1.0 已移除，不要把 0.5 間章路线当 1.0 Act 5-6 用。","status":"PENDING_GGPK"}],"game_version":"0.5.5","level_checkpoints":[{"level":8,"note":"尽量 8 等进 8 等区，7 等进吃 56% 经验惩罚（公开视频攻略说法，未核实游戏内精确数值）"},{"level":14,"note":"进 Act 2 的目标等级，13 等可接受，14 等可学 5 级火山类技能"},{"level":22,"note":"转型点：部分流派在此等级一次性换主力技能体系"},{"level":28,"note":"打完 Act 2 王的硬性等级要求"},{"level":29,"note":"进 Act 3 下一张图的硬性等级要求"},{"level":35,"note":"Act 3 末硬性等级要求"},{"level":49,"note":"进間章（0.5 结构）的硬性等级要求；1.0 已移除間章，改为 Act 5-6，见 PENDING_GGPK"}],"note":"Act 1-4 路线与等级带基于 0.5.5 数据（pathofexile.gg 全流程 + WorldAreas 0.5.5.10 直解 + DevilCat / 小吉公开速通视频）。1.0 新增 Act 5-6 标 PENDING_GGPK，未核实，不编数据。1.0 上线后需按预下载数据重核 Act 1-4 是否有改动。","permanent_rewards":[{"reward":"+2 武器组天赋点","where":["Hunting Grounds（Crowbell）","Ogham Farmlands（鲁特琴）","Keth（Kabala）","Deshar","Jungle Ruins（Silverfist）","Aggorat","Halls of the Dead（Yama）","Trial of the Ancestors","Journey's End（Omniphobia）"]},{"reward":"+10% 冰抗","where":["Clearfell（Beira）"]},{"reward":"+10% 电抗","where":["The Spires of Deshar（Tor Gul）"]},{"reward":"+10% 火抗","where":["Jiquani's Machinarium（Blackjaw）"]},{"reward":"+30 精魂","where":["Freythorn（迷霧之王）","The Azak Bog（Ignagduk）"]},{"reward":"+20 最大生命","where":["Ogham Manor（Candlemass）"]},{"reward":"+5% 最大魔力","where":["Eye of Hinekora"]},{"reward":"+1 护符槽","where":["Valley of the Titans"]},{"reward":"Tattoos","where":["Halls of the Dead"]},{"reward":"Lesson 三选一","where":["Whakapanu Island"]},{"reward":"药剂回复 +30%","where":["Abandoned Prison"]},{"reward":"Venom Crypts 永久三选一","where":["The Venom Crypts"]},{"reward":"升华 2+2 点","where":["Trial of the Sekhemas","Trial of Chaos"]}],"resistance_penalty_note":"每过一章 -10% 全元素抗性（0.5 规则）；1.0 六章后累计惩罚以 1.0 PN 为准，未核实。","schema_version":"1.0.0","sources":["https://pathofexile.gg/campaign/","https://mobalytics.gg/poe-2/guides/campaign-layout-act-2","https://www.youtube.com/watch?v=tHKRtXxqSKI","https://poe2db.tw/Version_1.0.0"],"verified_date":"2026-12-08"}
+{
+  "acts": [
+    {
+      "act": 1,
+      "area": "Clearfell / Ogham",
+      "final_boss": "Count Geonor",
+      "level_range": [
+        1,
+        15
+      ],
+      "name_zh": "第一章",
+      "zones": [
+        {
+          "action": "拿武器，杀 The Bloated Miller 进城",
+          "id": "G1_1",
+          "level": 1,
+          "name": "The Riverbank",
+          "name_zh": "河岸",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Beira of the Rotten Pack；路边 Mysterious Campsite 有 1 级未鉴定技能宝石",
+          "id": "G1_2",
+          "level": 2,
+          "name": "Clearfell",
+          "name_zh": "皆伐",
+          "reward": "+10% 冰抗",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 The Devourer",
+          "id": "G1_3",
+          "level": 3,
+          "name": "Mud Burrow",
+          "name_zh": "泥沼陋居",
+          "reward": "未鉴定技能宝石",
+          "verdict": "可跳"
+        },
+        {
+          "action": "找 Una；拿 Grim Tangle / Red Vale 传送点",
+          "id": "G1_4",
+          "level": 4,
+          "name": "The Grelwood",
+          "name_zh": "葛瑞爾林",
+          "reward": "未鉴定技能宝石、生命/魔力药剂",
+          "verdict": "必做（过路）"
+        },
+        {
+          "action": "拿 3 个 Obelisks of Rust，杀 The Rust King，带 Runed Spikes 回 Grelwood 开 3 个 Runic Seals",
+          "id": "G1_5",
+          "level": 5,
+          "name": "The Red Vale",
+          "name_zh": "赤谷",
+          "reward": "未鉴定技能宝石（3 级）",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Ervig, the Rotten Druid",
+          "id": "G1_6",
+          "level": 6,
+          "name": "The Grim Tangle",
+          "name_zh": "纏縛陰林",
+          "reward": "未鉴定辅助宝石",
+          "verdict": "顺路做"
+        },
+        {
+          "action": "杀 Mausoleum 的 Draven + Tomb of the Consort 的 Asinia，拿 2 块 Memorial Key，开 Memorial Gate 杀 Lachlann",
+          "id": "G1_7",
+          "level": 7,
+          "name": "Cemetery of the Eternals",
+          "name_zh": "不朽帝國之墓",
+          "reward": "未鉴定技能宝石（3 级）、辅助宝石",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 The Crowbell，做小仪式",
+          "id": "G1_11",
+          "level": 10,
+          "name": "Hunting Grounds",
+          "name_zh": "獵場",
+          "reward": "+2 武器组天赋点（Book of Specialisation）",
+          "verdict": "必做"
+        },
+        {
+          "action": "开 3 个小祭坛，杀 The King in the Mists",
+          "id": "G1_12",
+          "level": 11,
+          "name": "Freythorn",
+          "name_zh": "弗雷索恩",
+          "reward": "+30 精魂、未鉴定精魂宝石（4 级）",
+          "verdict": "必做"
+        },
+        {
+          "action": "开 Una's Lute Box，把鲁特琴带回城给 Una",
+          "id": "G1_13_1",
+          "level": 12,
+          "name": "Ogham Farmlands",
+          "name_zh": "奧格姆農地",
+          "reward": "+2 武器组天赋点",
+          "verdict": "必做（速通可跳，毕业必补）"
+        },
+        {
+          "action": "找 Renly's Smithing Tools（解锁分解台），杀 The Executioner，救 Leitis",
+          "id": "G1_13_2",
+          "level": 13,
+          "name": "Ogham Village",
+          "name_zh": "奧格姆村",
+          "reward": "分解台、Artificer's Orb、Blank Rune",
+          "verdict": "必做"
+        },
+        {
+          "action": "Gallows 支线",
+          "id": "G1_14",
+          "level": 14,
+          "name": "The Manor Ramparts",
+          "name_zh": "宅第壁壘",
+          "reward": "未鉴定辅助宝石",
+          "verdict": "可跳"
+        },
+        {
+          "action": "杀 Candlemass（一层），再杀 Count Geonor",
+          "id": "G1_15",
+          "level": 15,
+          "name": "Ogham Manor",
+          "name_zh": "奧格姆宅第",
+          "reward": "+20 最大生命（Candlemass）",
+          "verdict": "必做"
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "area": "Vastiri 沙漠",
+      "final_boss": "Jamanra, the Abomination",
+      "level_range": [
+        16,
+        31
+      ],
+      "name_zh": "第二章",
+      "structure_note": "Halani Gates 之后分三条线（Bone Pits / Keth / Valley of the Titans），三条都要走，顺序可换；先做 Bone Pits 会抬高 Keth 的等级。",
+      "zones": [
+        {
+          "action": "杀 Rathbreaker，见 Zarka",
+          "id": "G2_1",
+          "level": 16,
+          "name": "Vastiri Outskirts",
+          "name_zh": "瓦斯提里郊區",
+          "reward": "未鉴定技能宝石",
+          "verdict": "必做"
+        },
+        {
+          "action": "沿铁轨走，检查点旁 Faridun War Cache 值得绕",
+          "id": "G2_10_1",
+          "level": 17,
+          "name": "Mawdun Quarry",
+          "name_zh": "莫頓挖石場",
+          "reward": "未鉴定技能宝石、Artificer's Orb",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Rudja，救 Risu",
+          "id": "G2_10_2",
+          "level": 18,
+          "name": "Mawdun Mine",
+          "name_zh": "莫頓礦坑",
+          "reward": "未鉴定技能宝石",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Balbala, the Traitor（Djinn Barya，Sekhemas 试炼钥匙）",
+          "id": "G2_2",
+          "level": 19,
+          "name": "Traitor's Passage",
+          "name_zh": "叛徒之路",
+          "reward": "Djinn Barya、未鉴定技能宝石",
+          "verdict": "必做（要升华就必做）"
+        },
+        {
+          "action": "召唤 Asala 开门，第一次打 Jamanra（他会跑）",
+          "id": "G2_3",
+          "level": 20,
+          "name": "The Halani Gates",
+          "name_zh": "哈拉妮關口",
+          "reward": "试炼传送点",
+          "verdict": "必做"
+        },
+        {
+          "action": "刷土狼掉 Sun Clan Relic",
+          "id": "G2_5_1",
+          "level": 21,
+          "name": "Mastodon Badlands",
+          "name_zh": "乳齒象惡地",
+          "reward": "Sun Clan Relic",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Iktab + Ekbab",
+          "id": "G2_5_2",
+          "level": 22,
+          "name": "The Bone Pits",
+          "name_zh": "骨坑",
+          "reward": "未鉴定辅助宝石、Sun Clan Relic",
+          "verdict": "必做"
+        },
+        {
+          "action": "刷蛇拿 Kabala Clan Relic，杀 Kabala",
+          "id": "G2_4_1",
+          "level": 21,
+          "name": "Keth",
+          "name_zh": "凱斯城",
+          "reward": "+2 武器组天赋点（Kabala）、未鉴定精魂宝石、抗性戒指",
+          "verdict": "必做"
+        },
+        {
+          "action": "Golden Tomb 值得停",
+          "id": "G2_4_2",
+          "level": 22,
+          "name": "The Lost City",
+          "name_zh": "失落之城",
+          "reward": "未鉴定精魂宝石",
+          "verdict": "必做（过路）"
+        },
+        {
+          "action": "杀 Azarian，点亮 Goddess Essence of Water；祭品值得停",
+          "id": "G2_4_3",
+          "level": 23,
+          "name": "Buried Shrines",
+          "name_zh": "掩埋神殿",
+          "reward": "未鉴定精魂宝石",
+          "verdict": "必做"
+        },
+        {
+          "action": "找 3 个 Ancient Seals + Relic Altar，放两个氏族圣物",
+          "id": "G2_6",
+          "level": 21,
+          "name": "Valley of the Titans",
+          "name_zh": "泰坦之谷",
+          "reward": "+1 护符槽（+30% 护符充能获取 或 +30% 护符持续时间 二选一）",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Zalmarath, the Colossus",
+          "id": "G2_7",
+          "level": 22,
+          "name": "The Titan Grotto",
+          "name_zh": "泰坦石窟",
+          "reward": "未鉴定辅助宝石、金币",
+          "verdict": "顺路做"
+        },
+        {
+          "action": "找 Fallen Dekhara，送信给 Shambrin；支线区秃鹫掉 28 级 Djinn Barya",
+          "id": "G2_8",
+          "level": 28,
+          "name": "Deshar",
+          "name_zh": "戴斯哈",
+          "reward": "+2 武器组天赋点、28 级 Djinn Barya",
+          "verdict": "必做"
+        },
+        {
+          "action": "过路",
+          "id": "G2_9_1",
+          "level": 29,
+          "name": "Path of Mourning",
+          "name_zh": "悼念之路",
+          "reward": "未鉴定辅助宝石（瓮遭遇战）",
+          "verdict": "必做（过路）"
+        },
+        {
+          "action": "点 Sisters of Garukhan 神龛，杀 Tor Gul（先满电抗，全章最难战之一）",
+          "id": "G2_9_2",
+          "level": 30,
+          "name": "The Spires of Deshar",
+          "name_zh": "戴斯哈尖塔",
+          "reward": "+10% 电抗",
+          "verdict": "必做"
+        },
+        {
+          "action": "用 Deshar 的 28 级 Barya 通关试炼",
+          "id": "G2_13",
+          "level": 22,
+          "name": "Trial of the Sekhemas",
+          "name_zh": "絲克瑪試煉",
+          "reward": "第一次升华（2 点）",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Jamanra, the Abomination",
+          "id": "G2_12",
+          "level": 31,
+          "name": "Dreadnought",
+          "name_zh": "無畏隊",
+          "reward": "通关 Act 2",
+          "verdict": "必做"
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "area": "Utzaal 丛林",
+      "final_boss": "Doryani, Royal Thaumaturge",
+      "level_range": [
+        33,
+        45
+      ],
+      "name_zh": "第三章",
+      "structure_note": "6 个 Vaal Beacon 分散全章，每处清一波怪，6 个全清才开 Vaal Ruins 传送门。",
+      "zones": [
+        {
+          "action": "见 The Hooded One，去 Ziggurat Encampment",
+          "id": "G3_1",
+          "level": 33,
+          "name": "Sandswept Marsh",
+          "name_zh": "風沙沼澤",
+          "reward": "未鉴定技能宝石、Lesser Jeweller's Orb",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Mighty Silverfist，拿 Jungle Grave，清第一个 Vaal Beacon",
+          "id": "G3_3",
+          "level": 34,
+          "name": "Jungle Ruins",
+          "name_zh": "叢林遺跡",
+          "reward": "+2 武器组天赋点、稀有腰带",
+          "verdict": "必做"
+        },
+        {
+          "action": "找 Orok Poison（Corpse Snake Venom）带回城给 Servi；第二个 Beacon",
+          "id": "G3_4",
+          "level": 35,
+          "name": "The Venom Crypts",
+          "name_zh": "劇毒墓穴",
+          "reward": "永久三选一：+25% 晕眩阈值 / +30% 元素异常阈值 / +25% 魔力回复速度",
+          "verdict": "必做"
+        },
+        {
+          "action": "找 Alva，拿她旁边的传送点；第三个 Beacon",
+          "id": "G3_2_1",
+          "level": 35,
+          "name": "Infested Barrens",
+          "name_zh": "感染荒地",
+          "reward": "—",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Xyclucian, the Chimera，拿 Inscribed Ultimatum；拿 Temple of Chaos 传送点；第四个 Beacon",
+          "id": "G3_5",
+          "level": 36,
+          "name": "Chimeral Wetlands",
+          "name_zh": "龍蜥濕地",
+          "reward": "Inscribed Ultimatum",
+          "verdict": "必做"
+        },
+        {
+          "action": "在 Temple of Chaos 用 Inscribed Ultimatum 通关试炼",
+          "id": "G3_10",
+          "level": 38,
+          "name": "Trial of Chaos",
+          "name_zh": "混沌試煉",
+          "reward": "第二次升华（2 点）",
+          "verdict": "必做"
+        },
+        {
+          "action": "集 Small Soul Cores 开门；Blackjaw 的房间",
+          "id": "G3_6_1",
+          "level": 37,
+          "name": "Jiquani's Machinarium",
+          "name_zh": "吉卡尼的機械迷城",
+          "reward": "+10% 火抗（Blackjaw's Flame Core）",
+          "verdict": "必做"
+        },
+        {
+          "action": "用 Medium Soul Cores 供能两台发电机，杀 Zicoatl；第五个 Beacon；Paquate's Mechanism 可腐化一件装备",
+          "id": "G3_6_2",
+          "level": 38,
+          "name": "Jiquani's Sanctum",
+          "name_zh": "吉卡尼的聖域",
+          "reward": "Large Soul Core",
+          "verdict": "必做"
+        },
+        {
+          "action": "把 Large Soul Core 放到 Jungle Ruins 的祭坛抬升此图，踩压力板排水，清第六个 Beacon",
+          "id": "G3_2_2",
+          "level": 39,
+          "name": "The Matlan Waterways",
+          "name_zh": "瑪特蘭水道",
+          "reward": "开启 Vaal Ruins 传送门",
+          "verdict": "必做"
+        },
+        {
+          "action": "从 Waterways 分支，杀 Ignagduk, the Bog Witch，把长矛带给 Servi",
+          "id": "G3_7",
+          "level": 40,
+          "name": "The Azak Bog",
+          "name_zh": "阿札克泥沼",
+          "reward": "+30 精魂、未鉴定精魂宝石（10 级）、护符",
+          "verdict": "必做"
+        },
+        {
+          "action": "从城里进，拿 Molten Vault / Apex of Filth 传送点",
+          "id": "G3_8",
+          "level": 40,
+          "name": "The Drowned City",
+          "name_zh": "淹沒之城",
+          "reward": "—",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Mektul, the Forgemaster，把 Hammer of Kamasa 还给 Oswald",
+          "id": "G3_9",
+          "level": 41,
+          "name": "The Molten Vault",
+          "name_zh": "熔岩寶庫",
+          "reward": "Reforging Bench（重铸台）、Artificer's Orb",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Queen of Filth 拿神殿圣像",
+          "id": "G3_11",
+          "level": 41,
+          "name": "Apex of Filth",
+          "name_zh": "污垢頂峰",
+          "reward": "开神殿门的圣像",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Ketzuli, High Priest of the Sun",
+          "id": "G3_12",
+          "level": 42,
+          "name": "Temple of Kopec",
+          "name_zh": "科佩克神殿",
+          "reward": "—",
+          "verdict": "必做"
+        },
+        {
+          "action": "沿路杀 Viper Napuatzi；Vaal Goliaths 掉 Sacrificial Heart",
+          "id": "G3_14",
+          "level": 43,
+          "name": "Utzaal",
+          "name_zh": "奧札爾",
+          "reward": "Sacrificial Heart",
+          "verdict": "必做"
+        },
+        {
+          "action": "把 Sacrificial Heart 放到 Sacrificial Altar 上用匕首",
+          "id": "G3_16",
+          "level": 44,
+          "name": "Aggorat",
+          "name_zh": "阿戈拉",
+          "reward": "+2 武器组天赋点",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Doryani, Royal Thaumaturge",
+          "id": "G3_17",
+          "level": 45,
+          "name": "The Black Chambers",
+          "name_zh": "漆黑密室",
+          "reward": "通关 Act 3",
+          "verdict": "必做"
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "area": "Kingsmarch 与 Karui 群岛",
+      "final_boss": "Tavakai, the Chieftain",
+      "level_range": [
+        46,
+        53
+      ],
+      "name_zh": "第四章",
+      "structure_note": "非线性，岛屿顺序可换；速通共识先打好练的岛（金氏島先），有能力值/天赋点的先打；监獄先于海妖。",
+      "zones": [
+        {
+          "action": "找 Farrow 接 Runeseeker 任务；第一个岛后找 Ange 拿藏身处",
+          "id": "G4_town",
+          "level": 53,
+          "name": "Kingsmarch",
+          "name_zh": "金司馬區",
+          "reward": "藏身处",
+          "verdict": "必做"
+        },
+        {
+          "action": "找 Petrified Pirate 拿第 1 张 Torn Map；Shark Pit 的 Great White One 掉 Shark Fin 给 Kaimana",
+          "id": "G4_3_1",
+          "level": 46,
+          "name": "Whakapanu Island",
+          "name_zh": "瓦卡帕努島",
+          "reward": "Torn Map、永久 Lesson 三选一（+30% 护甲/闪避/能量护盾其一，或三项小额加成）",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Diamora",
+          "id": "G4_3_2",
+          "level": 47,
+          "name": "Singing Caverns",
+          "name_zh": "吟謠洞窟",
+          "reward": "—",
+          "verdict": "必做"
+        },
+        {
+          "action": "Corpse Nest 拿第 2 张 Torn Map；杀 Scourge of the Skies",
+          "id": "G4_7",
+          "level": 46,
+          "name": "Shrike Island",
+          "name_zh": "伯勞鳥之島",
+          "reward": "Torn Map",
+          "verdict": "必做"
+        },
+        {
+          "action": "刷 Chapel Key，杀 Chapel 的 Forael，选 Justice 女神的药剂祝福",
+          "id": "G4_5_1",
+          "level": 46,
+          "name": "Abandoned Prison",
+          "name_zh": "廢棄監獄",
+          "reward": "药剂生命或魔力回复 +30%",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 The Prisoner",
+          "id": "G4_5_2",
+          "level": 47,
+          "name": "Solitary Confinement",
+          "name_zh": "單獨禁閉室",
+          "reward": "—",
+          "verdict": "必做"
+        },
+        {
+          "action": "Flayed Sailor 拿第 3 张 Torn Map",
+          "id": "G4_1_1",
+          "level": 46,
+          "name": "Isle of Kin",
+          "name_zh": "金氏島",
+          "reward": "Torn Map",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Beast Pen 的 Mimok、王座的 Krutog, Lord of Kin",
+          "id": "G4_1_2",
+          "level": 47,
+          "name": "Volcanic Warrens",
+          "name_zh": "火山迷窟",
+          "reward": "Torn Map、未鉴定辅助宝石、稀有戒指",
+          "verdict": "必做"
+        },
+        {
+          "action": "救井边的 Matiki，通过火/自然/冰三试炼，在 Silent Hall 致敬",
+          "id": "G4_4_1",
+          "level": 46,
+          "name": "Eye of Hinekora",
+          "name_zh": "悉妮蔻拉之眼",
+          "reward": "+5% 最大魔力",
+          "verdict": "必做"
+        },
+        {
+          "action": "通过三试炼选 Tattoos，杀 Yama the White",
+          "id": "G4_4_2",
+          "level": 47,
+          "name": "Halls of the Dead",
+          "name_zh": "亡者之殿",
+          "reward": "Tattoos（+5% 三抗 或 +5 力量/敏捷/智慧 二选一）、+2 武器组天赋点",
+          "verdict": "必做"
+        },
+        {
+          "action": "找 Navali 和 Hinekora",
+          "id": "G4_4_3",
+          "level": 51,
+          "name": "Trial of the Ancestors",
+          "name_zh": "祖靈的試煉",
+          "reward": "+2 武器组天赋点",
+          "verdict": "必做"
+        },
+        {
+          "action": "第 4 张 Torn Map",
+          "id": "G4_2_1",
+          "level": 46,
+          "name": "Kedge Bay",
+          "name_zh": "凱吉灣",
+          "reward": "Torn Map",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Captain Hartlin，帮 Freya Hartlin，毁图腾杀 Omniphobia，交给 Tujen",
+          "id": "G4_2_2",
+          "level": 47,
+          "name": "Journey's End",
+          "name_zh": "旅程之末",
+          "reward": "+2 武器组天赋点",
+          "verdict": "必做"
+        },
+        {
+          "action": "把 4 张 Torn Map 交给 Makoru 出海，到 Deserted Post",
+          "id": "G4_13",
+          "level": 53,
+          "name": "Plunder's Point",
+          "name_zh": "掠奪者之角",
+          "reward": "解锁 Verisium Anvil（完成 Runeseeker 任务）",
+          "verdict": "必做（别跳过）"
+        },
+        {
+          "action": "跟传教士走，破盾杀 Torvian，再杀 Precursor Forge 的 Benedictus；敲钟给通貨",
+          "id": "G4_8a",
+          "level": 52,
+          "name": "Arastas",
+          "name_zh": "阿拉塔斯",
+          "reward": "3 崇高石 或 3 王权石",
+          "verdict": "必做"
+        },
+        {
+          "action": "进 Heart of the Tribe",
+          "id": "G4_11_1a",
+          "level": 53,
+          "name": "Ngakanu",
+          "name_zh": "尼加卡努",
+          "reward": "—",
+          "verdict": "必做"
+        },
+        {
+          "action": "杀 Tavakai，再和他对话",
+          "id": "G4_11_2",
+          "level": 53,
+          "name": "Heart of the Tribe",
+          "name_zh": "部族之心",
+          "reward": "通关 Act 4",
+          "verdict": "必做"
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "name_zh": "第五章",
+      "note": "1.0 新增，回 Oriath。区域名、等级、任务、BOSS 全部未核实，待 1.0 预下载后重抽 WorldAreas 数据再补，不编数据。",
+      "status": "PENDING_GGPK"
+    },
+    {
+      "act": 6,
+      "name_zh": "第六章",
+      "note": "1.0 新增，回 Oriath，终结 Twilight Order 和 Beast。24+ 新区域、18 新独特 BOSS（GGG 1.0 FAQ 已核实存在，具体清单未核实）。待 1.0 预下载后重抽数据再补。注意：0.5 的間章（Interludes）结构在 1.0 已移除，不要把 0.5 間章路线当 1.0 Act 5-6 用。",
+      "status": "PENDING_GGPK"
+    }
+  ],
+  "game_version": "0.5.5",
+  "level_checkpoints": [
+    {
+      "level": 8,
+      "note": "尽量 8 等进 8 等区，7 等进吃 56% 经验惩罚（公开视频攻略说法，未核实游戏内精确数值）"
+    },
+    {
+      "level": 14,
+      "note": "进 Act 2 的目标等级，13 等可接受，14 等可学 5 级火山类技能"
+    },
+    {
+      "level": 22,
+      "note": "转型点：部分流派在此等级一次性换主力技能体系"
+    },
+    {
+      "level": 28,
+      "note": "打完 Act 2 王的硬性等级要求"
+    },
+    {
+      "level": 29,
+      "note": "进 Act 3 下一张图的硬性等级要求"
+    },
+    {
+      "level": 35,
+      "note": "Act 3 末硬性等级要求"
+    },
+    {
+      "level": 49,
+      "note": "进間章（0.5 结构）的硬性等级要求；1.0 已移除間章，改为 Act 5-6，见 PENDING_GGPK"
+    }
+  ],
+  "note": "Acts 1–4 use the 0.5.5 campaign guide, WorldAreas 0.5.5.10, and the public DevilCat speedrun. Acts 5–6 in 1.0 remain PENDING_GGPK. Recheck all acts against updated data before using this as a 1.0 route.",
+  "permanent_rewards": [
+    {
+      "reward": "+2 武器组天赋点",
+      "where": [
+        "Hunting Grounds（Crowbell）",
+        "Ogham Farmlands（鲁特琴）",
+        "Keth（Kabala）",
+        "Deshar",
+        "Jungle Ruins（Silverfist）",
+        "Aggorat",
+        "Halls of the Dead（Yama）",
+        "Trial of the Ancestors",
+        "Journey's End（Omniphobia）"
+      ]
+    },
+    {
+      "reward": "+10% 冰抗",
+      "where": [
+        "Clearfell（Beira）"
+      ]
+    },
+    {
+      "reward": "+10% 电抗",
+      "where": [
+        "The Spires of Deshar（Tor Gul）"
+      ]
+    },
+    {
+      "reward": "+10% 火抗",
+      "where": [
+        "Jiquani's Machinarium（Blackjaw）"
+      ]
+    },
+    {
+      "reward": "+30 精魂",
+      "where": [
+        "Freythorn（迷霧之王）",
+        "The Azak Bog（Ignagduk）"
+      ]
+    },
+    {
+      "reward": "+20 最大生命",
+      "where": [
+        "Ogham Manor（Candlemass）"
+      ]
+    },
+    {
+      "reward": "+5% 最大魔力",
+      "where": [
+        "Eye of Hinekora"
+      ]
+    },
+    {
+      "reward": "+1 护符槽",
+      "where": [
+        "Valley of the Titans"
+      ]
+    },
+    {
+      "reward": "Tattoos",
+      "where": [
+        "Halls of the Dead"
+      ]
+    },
+    {
+      "reward": "Lesson 三选一",
+      "where": [
+        "Whakapanu Island"
+      ]
+    },
+    {
+      "reward": "药剂回复 +30%",
+      "where": [
+        "Abandoned Prison"
+      ]
+    },
+    {
+      "reward": "Venom Crypts 永久三选一",
+      "where": [
+        "The Venom Crypts"
+      ]
+    },
+    {
+      "reward": "升华 2+2 点",
+      "where": [
+        "Trial of the Sekhemas",
+        "Trial of Chaos"
+      ]
+    }
+  ],
+  "resistance_penalty_note": "The 0.5 rule was −10% to elemental resistances per act. The cumulative penalty after six acts in 1.0 was not verified.",
+  "schema_version": "1.0.0",
+  "sources": [
+    "https://pathofexile.gg/campaign/",
+    "https://mobalytics.gg/poe-2/guides/campaign-layout-act-2",
+    "https://www.youtube.com/watch?v=tHKRtXxqSKI",
+    "https://poe2db.tw/Version_1.0.0"
+  ],
+  "verified_date": "2026-12-08"
+}

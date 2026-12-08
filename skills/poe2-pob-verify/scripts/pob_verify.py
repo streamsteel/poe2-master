@@ -1,43 +1,26 @@
 #!/usr/bin/env python3
-"""POE2 PoB2 验算工具：load / diagnose / summary，红字闸门，去水说明。
+"""Verify a PoE2 build with a local pob2 CLI or inspect its export structure.
 
-用法：
-    python3 pob_verify.py --help
-    python3 pob_verify.py --source build.xml
-    python3 pob_verify.py --source pob-code.txt --json
-    python3 pob_verify.py --source build.xml --no-pob2
-    python3 pob_verify.py --example
+Usage:
+    python3 scripts/pob_verify.py --source build.xml
+    python3 scripts/pob_verify.py --source saved-code.txt
+    python3 scripts/pob_verify.py --source - --no-pob2 --json
+    python3 scripts/pob_verify.py --example
 
-输入：
-    --source  PoB 导出 XML 文件，或含 PoB 分享码的文本文件。
-              分享码也可经 stdin 传入（--source -）。
-    --code    直接给分享码字符串；长度 > 4096 字符时拒绝（禁贴聊天的大码），
-              请先存文件再用 --source 传入。
+--source accepts XML or a saved share code. Use '-' for stdin. --code accepts
+a share code directly up to 4,096 characters, but files are preferred. Never
+request, read, or print POESESSID.
 
-行为：
-    1. 优先调本地 pob2 CLI（~/workspace/poe2-agent/tools/pob2/bin/pob2，
-       环境变量 POB2_CLI 可覆盖路径），跑 diagnose + summary，输出 JSON。
-    2. pob2 不可用或失败时，退回基础解析：base64url + zlib 解码分享码
-       或直接解析 XML，提取等级/职业/主技能/技能组数，只做基础检查，
-       全部数值标 [PoB2未模拟]，不编 DPS。
-    3. 绝不输出、不读取、不要求 POESESSID。PoB 码 >4096 字符禁贴聊天，
-       请用文件传递。
+The wrapper calls local pob2 diagnose using POB2_CLI or the default path
+~/workspace/poe2-agent/tools/pob2/bin/pob2. Without a working simulator, it
+reads XML directly or decodes a base64url/zlib export, then reports structure
+and the main skill. A fallback result carries the localized not-simulated
+label and does not establish DPS, EHP, or resistances. Do not treat embedded
+author-stored numbers as a new simulation.
 
-去水说明：
-    pob2 报的 Combined DPS 是 PinnacleSustained（已去水），原始面板会被
-    除掉几倍，不要拿原始面板当结论。
-    例（0.5.5，Twister 佣兵实测）：原始面板 Combined 306,058，
-    去水后 PinnacleSustained 231,730，Raw 216,186。
-
-依赖：仅 Python 3.8+ 标准库（argparse / base64 / json / os / pathlib /
-      subprocess / sys / xml.etree.ElementTree / zlib）。
-      可选：本地 pob2 CLI（不在时自动退回基础解析）。
-
-退出码：
-    0  正常输出（pob2 模式或基础解析模式）
-    1  参数错误（分享码过长、输入为空等）
-    2  输入文件缺失或解析失败
-    3  pob2 与基础解析都失败（报清原因，不编数字）
+Requires Python 3.10+ and its standard library. The local CLI is optional.
+Exit codes: 0 on success, 1 for empty input or an oversized direct code,
+and 2 for unavailable or malformed input or invalid arguments.
 """
 import argparse
 import base64
@@ -57,7 +40,7 @@ EXAMPLE_PATH = Path(__file__).resolve().parent.parent / "assets" / "pob-verify-e
 
 
 def find_pob2() -> Path | None:
-    """找本地 pob2 CLI；环境变量 POB2_CLI 可覆盖；找不到返回 None。"""
+    """Find the local pob2 CLI, using POB2_CLI when set. Return None if missing."""
     override = os.environ.get("POB2_CLI")
     if override:
         p = Path(override)
@@ -66,7 +49,7 @@ def find_pob2() -> Path | None:
 
 
 def run_pob2(pob2: Path, source: Path) -> dict | None:
-    """调 pob2 diagnose；成功返回解析后的 JSON，失败返回 None（调用方退回基础解析）。"""
+    """Run pob2 diagnose and return parsed JSON, or None to request fallback parsing."""
     try:
         proc = subprocess.run(
             [str(pob2), "--json", "--offline", "--quiet", "diagnose", str(source)],
@@ -91,7 +74,7 @@ def run_pob2(pob2: Path, source: Path) -> dict | None:
 
 
 def decode_share_code(code: str) -> ET.Element:
-    """base64url + zlib 解码 PoB 分享码为 XML 根节点；失败抛 ValueError。"""
+    """Decode a base64url/zlib PoB share code to an XML root, or raise ValueError."""
     code = "".join(code.split())
     try:
         raw = base64.urlsafe_b64decode(code + "=" * (-len(code) % 4))
@@ -105,13 +88,12 @@ def decode_share_code(code: str) -> ET.Element:
 
 
 def basic_parse_xml(root: ET.Element) -> dict:
-    """从 PoB XML 提取基础信息；不算 DPS，只做基础检查。
+    """Read basic build metadata from PoB XML without calculating DPS.
 
-    PoB2 XML 结构（实测）：根 PathOfBuilding2；Build 属性有
-    level / className / ascendClassName / mainSocketGroup（无 classId）；
-    Skills > SkillSet > Skill（组）> Gem（nameId 为技能名）。
-    存档内嵌的 PlayerStat 是作者原 PoB 算的，未经本机 pob2 重算，
-    只原样标注，不当验算结论。
+    Observed PoB2 exports use a PathOfBuilding2 root with Build attributes
+    level, className, ascendClassName, and mainSocketGroup (not classId).
+    Skills > SkillSet > Skill > Gem uses nameId for the skill name.
+    Embedded PlayerStat values come from the author, not this PoB2 run.
     """
     build = root.find("Build")
     attrs = build.attrib if build is not None else {}
@@ -161,7 +143,7 @@ def basic_parse_xml(root: ET.Element) -> dict:
 
 
 def basic_parse_source(source: Path) -> dict:
-    """按文件内容分流：XML 直接解析，否则当分享码解码。"""
+    """Parse XML directly, or decode the input as a share code."""
     text = source.read_text(encoding="utf-8", errors="strict")
     stripped = text.strip()
     if stripped.startswith("<"):
@@ -183,17 +165,17 @@ def basic_parse_source(source: Path) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="POE2 PoB2 验算：优先调本地 pob2 CLI 跑 diagnose；无 CLI 时基础解析并标 [PoB2未模拟]。"
+        description="Verify a PoE2 build with local pob2 diagnose, or parse it without simulation."
     )
     parser.add_argument("--source", type=str, default=None,
-                        help="PoB XML 或分享码文件路径；用 - 表示从 stdin 读")
+                        help="PoB XML or share-code file. Use '-' to read stdin.")
     parser.add_argument("--code", type=str, default=None,
-                        help="直接给分享码字符串；>4096 字符时拒绝，请存文件用 --source")
+                        help="Share code up to 4,096 characters. For longer codes, pass a file to --source.")
     parser.add_argument("--no-pob2", action="store_true",
-                        help="不调 pob2 CLI，只做基础解析（标 [PoB2未模拟]）")
+                        help="Parse the build without invoking the pob2 simulator.")
     parser.add_argument("--example", action="store_true",
-                        help="输出内置的 Twister 佣兵验算示例（0.5.5 实测数）")
-    parser.add_argument("--json", action="store_true", help="输出 JSON（默认人类可读文本）")
+                        help="Print the bundled Twister Mercenary example recorded on 0.5.5.")
+    parser.add_argument("--json", action="store_true", help="Print JSON instead of the usual human-readable text.")
     args = parser.parse_args(argv)
 
     if args.example:

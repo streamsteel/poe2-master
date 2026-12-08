@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""GGPK diff 演示脚本：对比两个版本的数据导出，列出新增 / 删除 / 改动条目。
+"""Compare GGPK-derived exports and list additions, removals, and changes.
 
-用法：
-    python3 scripts/ggpk_diff.py --demo [--old 0.5.5] [--new 1.0.0]
+Usage:
     python3 scripts/ggpk_diff.py --old-file a.json --new-file b.json
+    python3 scripts/ggpk_diff.py --demo [--old 0.5.5] [--new 1.0.0]
     python3 scripts/ggpk_diff.py --help
 
-依赖：仅 Python 标准库（urllib）。不下载 150GB GGPK，不 git clone。
-输入 JSON 格式：{"<主键>": {"任意字段": ...}, ...}，主键如技能 ID、暗金名、词缀 ID。
-退出码：0 成功；1 参数错误；2 输入文件读取失败；3 网络失败（--demo 时）。
+Requires only the Python standard library. Input is a JSON object of section
+objects keyed by identifiers such as skill ID, unique name, or modifier ID.
+Prefer two local exports from poe2-toolkit, pathofexile-dat, or RePoE. The
+optional demo fetches small files from RePoE and uses an empty baseline. It
+does not compare real versions, clone a repository, or download the full GGPK.
 
-数据来源优先级：
-  1. 本地 poe2-toolkit / pathofexile-dat / RePoE 导出的 JSON（--old-file/--new-file）。
-  2. 无本地数据时，--demo 从 RePoE GitHub（repoe-fork/repoe）拉小份 JSON 做演示，
-     并在输出中明说来源；拉不到就报错退出，不编数字。
+Exit status: 0 success, 2 usage or local file/JSON errors, 3 demo fetch failure.
 """
 
 import argparse
@@ -23,9 +22,8 @@ import urllib.request
 
 REPOE_RAW = "https://repoe-fork.github.io/repoe/poe2/"
 
-# --demo 只拉这两个小文件做演示，不拉全量数据。
-# 路径已核实（2026-12-08）：RePoE 托管导出站 repoe-fork.github.io/repoe/poe2/，
-# 含 skills.json / uniques.json；GitHub 仓库内 RePoE/data/ 是本地生成目录，不随仓库发布。
+# The demo fetches only these two files from RePoE's hosted export site.
+# RePoE/data/ is generated locally and is not committed to the source repository.
 DEMO_FILES = {
     "skills": "skills.json",
     "uniques": "uniques.json",
@@ -44,7 +42,7 @@ def load_local(path):
 
 
 def diff_dicts(old, new):
-    """返回 {"added": [...], "removed": [...], "changed": [...]}，changed 含旧值与新值。"""
+    """Return the added and removed IDs and both values of each changed row."""
     added = sorted(set(new) - set(old))
     removed = sorted(set(old) - set(new))
     changed = []
@@ -56,15 +54,15 @@ def diff_dicts(old, new):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="对比两份 POE2 数据导出（GGPK/RePoE），输出新增/删除/改动清单。"
+        description="Compare POE2 data exports and list additions, removals, and changes."
     )
     parser.add_argument("--demo", action="store_true",
-                        help="演示模式：从 RePoE GitHub 拉小份 JSON 做 diff，明说来源")
-    parser.add_argument("--old", default="0.5.5", help="旧版本号（仅用于 --demo 输出标注）")
-    parser.add_argument("--new", default="1.0.0", help="新版本号（仅用于 --demo 输出标注）")
-    parser.add_argument("--old-file", help="本地旧版本 JSON 文件路径（优先于 --demo）")
-    parser.add_argument("--new-file", help="本地新版本 JSON 文件路径（优先于 --demo）")
-    parser.add_argument("--out", help="把 diff 结果写到该 JSON 文件（不写则只打印摘要）")
+                        help="Compare small hosted RePoE examples against an empty baseline.")
+    parser.add_argument("--old", default="0.5.5", help="Old version label for the output.")
+    parser.add_argument("--new", default="1.0.0", help="New version label for the output.")
+    parser.add_argument("--old-file", help="Path to the old local JSON snapshot.")
+    parser.add_argument("--new-file", help="Path to the new local JSON snapshot.")
+    parser.add_argument("--out", help="Also save the diff to this JSON file.")
     args = parser.parse_args(argv)
 
     if args.old_file and args.new_file:
@@ -80,10 +78,9 @@ def main(argv=None):
         try:
             for name, fname in DEMO_FILES.items():
                 data = fetch_json(REPOE_RAW + fname)
-                # RePoE 当前只有一份最新数据：演示时把同一份数据当作新版本，
-                # 旧版本用空字典代替，仅演示输出格式；结果中会明确标注。
+                # The current export demonstrates the format against an empty baseline.
                 new_data[name] = data
-        except Exception as exc:  # 网络失败不编数
+        except Exception as exc:  # Report fetch failures without inventing data.
             print(f"错误：无法从 RePoE GitHub 拉取演示数据：{exc}", file=sys.stderr)
             print("提示：检查网络，或改用 --old-file/--new-file 传入本地导出。", file=sys.stderr)
             return 3

@@ -1,1 +1,52 @@
-{"install_methods":[{"description":"打开官网订阅页 Follow 想用的严格度，重启游戏，Esc → Options → Game → Filters 选择。自动更新，不能编辑、不可用样式。","name":"Follow 榜单","steps":["打开 https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters","Follow 想用的严格度","重启游戏","Esc → Options → Game → Filters 选择"],"url":"https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters"},{"description":"FilterBlade 定制、预览、导出；Sync Auto 是付费功能。","name":"FilterBlade","steps":["打开 https://filterblade.xyz，切到 Path of Exile 2","Login with PoE","Auto-Adjust 选 build，设严格度","Export filter to PoE（或下载 .filter 文件）"],"url":"https://filterblade.xyz"},{"description":"手动文件不自动更新，每赛季至少重下一次。","name":"手动下载","steps":["从 GitHub Releases 下 .filter 文件","放到 Documents\\My Games\\Path of Exile 2 根目录（不要放子文件夹，尤其不要放 onlinefilters 文件夹）","游戏内 Esc → Options → Game → Filters 选择"],"url":"https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2"}],"install_path_steamdeck_linux":"steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2","install_path_windows":"Documents\\My Games\\Path of Exile 2","install_path_windows_onedrive":"OneDrive\\Documents\\My Games\\Path of Exile 2","name":"filter-install","repo":"NeverSinkDev/NeverSink-Filter-for-PoE2","repo_lite_releases":"https://github.com/NeverSinkDev/NeverSink-PoE2litefilter/releases/latest","status_1_0":"未核实：截至 2026-12-08，1.0 版过滤器是否发布未核实，开服前用 scripts/filter_update.py 再查 GitHub Releases。","strictness":["Soft","Regular","Semi-Strict","Strict","Very Strict"],"strictness_note":"7 档 Soft → Very Strict；开荒从 Regular 或 Semi-Strict 起手，掉落太吵再往上加。","verified_date":"2026-12-08"}
+{
+  "install_methods": [
+    {
+      "description": "Follow your preferred strictness on the official site, restart the game, and select it under Esc → Options → Game → Filters. Automatic updates, no editing or styles.",
+      "name": "Follow an official listing",
+      "steps": [
+        "Open https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters",
+        "Follow the desired strictness level",
+        "Restart the game",
+        "Select the filter under Esc → Options → Game → Filters"
+      ],
+      "url": "https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters"
+    },
+    {
+      "description": "Customize, preview, and export a filter. Sync Auto is a paid feature.",
+      "name": "FilterBlade",
+      "steps": [
+        "Open https://filterblade.xyz and switch to Path of Exile 2",
+        "Choose Login with PoE",
+        "Select a build in Auto-Adjust and set strictness",
+        "Use Export filter to PoE or download the .filter file"
+      ],
+      "url": "https://filterblade.xyz"
+    },
+    {
+      "description": "Local files do not update automatically. Download a fresh copy at least once per league.",
+      "name": "Manual download",
+      "steps": [
+        "Download the .filter file from GitHub Releases",
+        "Place the file in the root of the game's documents directory, not in a subfolder or onlinefilters",
+        "Select the filter under Esc → Options → Game → Filters"
+      ],
+      "url": "https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2"
+    }
+  ],
+  "install_path_steamdeck_linux": "steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2",
+  "install_path_windows": "Documents\\My Games\\Path of Exile 2",
+  "install_path_windows_onedrive": "OneDrive\\Documents\\My Games\\Path of Exile 2",
+  "name": "filter-install",
+  "repo": "NeverSinkDev/NeverSink-Filter-for-PoE2",
+  "repo_lite_releases": "https://github.com/NeverSinkDev/NeverSink-PoE2litefilter/releases/latest",
+  "status_1_0": "Unverified as of 2026-12-08. Run scripts/filter_update.py and read the latest release notes before claiming 1.0 support.",
+  "strictness": [
+    "Soft",
+    "Regular",
+    "Semi-Strict",
+    "Strict",
+    "Very Strict"
+  ],
+  "strictness_note": "The source describes seven levels from Soft to Very Strict. Start with Regular or Semi-Strict and increase strictness as needed.",
+  "verified_date": "2026-12-08"
+}

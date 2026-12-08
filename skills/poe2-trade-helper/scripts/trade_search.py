@@ -1,33 +1,26 @@
 #!/usr/bin/env python3
-"""trade_search.py — 构造 POE2 Trade2（一口价 securable）搜索 payload。
+"""Build a fixed-price POE2 Trade2 search payload without submitting it.
 
-用法：
-    python3 trade_search.py --name NAME [--type TYPE] [--league LEAGUE]
-                            [--min-price N] [--max-price N] [--online]
-                            [--exact] [--print-url]
-    python3 trade_search.py --help
+Usage:
+    python3 scripts/trade_search.py --name NAME [--type TYPE] [--league LEAGUE]
+                                    [--min-price N] [--max-price N] [--online]
+                                    [--exact] [--print-url]
+    python3 scripts/trade_search.py --help
 
-依赖：仅 Python 标准库（argparse、json）。
-退出码：0 成功；1 参数错误；2 写入失败。
-
-说明：
-- 本脚本只构造官方 Trade2 search payload 并输出 JSON，不发送网络请求，
-  不爬取任何页面，不碰用户账号凭证。
-- 只给 securable（一口价）购买链接，不走密语议价。
-- 联赛名默认 Conquerors of Wraeclast（1.0 新赛季名，待开服核实）；
-  开服后以 ninja leagues 端点返回的第一个联赛为准。
-- 绝不让用户发 POESESSID：本脚本不需要任何凭证，也不要提供。
+Requires only the Python standard library. Status 0 means the payload was
+generated, 1 means the price range is invalid, and 2 is an argparse usage error.
+The script makes no network requests and does not handle POESESSID or other
+credentials. The reported league is provisional until verified on the site.
 """
 
 import argparse
 import json
 import sys
 
-DEFAULT_LEAGUE = "Conquerors of Wraeclast"  # 待开服核实
+DEFAULT_LEAGUE = "Conquerors of Wraeclast"  # Verify the league after launch.
 TRADE2_BASE = "https://www.pathofexile.com/trade2/search/poe2"
 
-# Trade2 搜索 API 的最小可用 query 结构（公开端点格式）。
-# 注意：实际提交需到官网 trade2 页面；本脚本只生成 payload，不自动提交。
+# Minimal query for the public Trade2 endpoint. This script never submits it.
 EXAMPLE_QUERY = {
     "status": {"option": "online"},
     "type": "",
@@ -63,18 +56,19 @@ def build_payload(name, item_type, league, min_price, max_price, online, exact):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="构造 POE2 Trade2 securable 一口价搜索 payload（只生成，不提交）。"
+        description="Build a fixed-price POE2 Trade2 search payload without submitting it."
     )
-    ap.add_argument("--name", required=True, help="物品名（繁體中文，如 神聖石）")
-    ap.add_argument("--type", default="", help="物品类型，如 傳奇匕首（可空）")
+    ap.add_argument("--name", required=True, help="Item name in the Trade2 locale, for example 神聖石.")
+    ap.add_argument("--type", default="", help="Optional item type in the Trade2 locale, for example 匕首.")
     ap.add_argument("--league", default=DEFAULT_LEAGUE,
-                    help="联赛名，默认 Conquerors of Wraeclast（待开服核实）")
-    ap.add_argument("--min-price", type=float, default=None, help="最低价（Divine）")
-    ap.add_argument("--max-price", type=float, default=None, help="最高价（Divine）")
-    ap.add_argument("--online", action="store_true", help="只搜在线卖家")
-    ap.add_argument("--exact", action="store_true", help="精确匹配物品名")
+                    help="League name; the default Conquerors of Wraeclast is provisional.")
+    ap.add_argument("--min-price", type=float, default=None, help="Minimum price in Divine Orbs.")
+    ap.add_argument("--max-price", type=float, default=None, help="Maximum price in Divine Orbs.")
+    ap.add_argument("--online", action="store_true", help="Limit the query to online sellers.")
+    ap.add_argument("--exact", action="store_true",
+                    help="Compatibility flag; the query always uses the supplied item name.")
     ap.add_argument("--print-url", action="store_true",
-                    help="同时输出官网 trade2 搜索页 URL 模板")
+                    help="Include the official Trade2 league search-page URL template.")
     args = ap.parse_args(argv)
 
     if args.min_price is not None and args.max_price is not None \

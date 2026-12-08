@@ -1,6 +1,7 @@
 \+\d+..(大生|[力全])|動速|附加|物理.*%|技|品質
-# 来源：任务给定的开季常用串（原样，未改动）。
-# 250 字符上限待 1.0 核实：poe2regex.app FAQ 与 vulkk 指南称 250；
-# poe2ref.com 称 50、并称 GGG 说过会提到 250。两者说法不一致，以 250 为准、超了就删词缀。
-# 用法：仓库页 / 商人窗口按 Ctrl+F 粘贴；只在仓库页和商人窗口（以及天赋树 / Atlas 树搜索框）生效。
-# 语法：| = 或；! = 排除（要单独成段）；空格分隔多个独立搜索块；大小写不敏感；逐行匹配。
+# Source: the original league-start expression, preserved exactly.
+# The 1.0 search limit is unverified. poe2regex.app and Vulkk cite 250
+# characters, while PoE 2 Ref cites 50. Use 250 as the working budget.
+# Paste into the Ctrl+F search in a stash, vendor, passive tree, or Atlas tree.
+# Use | for OR and separate ! exclusions into their own search blocks.
+# Spaces separate independent blocks. Matching is line-based and case-insensitive.
